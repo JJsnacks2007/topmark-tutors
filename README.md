@@ -60,9 +60,10 @@ All of it is in the git history if any of it is wanted again.
 - The SACE venue, the private tutoring hourly rate and its lead time are still
   marked FILL IN inside the Apps Script, so the confirmation emails leave those
   lines out
-- The forms' `action` attribute points at an old, probably dead Apps Script
-  deployment. It is only used if JavaScript is off, in which case the enquiry is
-  lost either way, but it should be made honest
+- With JavaScript off, a form submission still goes nowhere useful: the browser
+  posts to the `action` attribute, and the script needs a token and a single
+  name/email pair that only the page's script assembles. Rare, but it should
+  either work or say so
 
 ---
 
