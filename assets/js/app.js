@@ -321,21 +321,20 @@ window.TOPMARK = {
       if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
       say('', '');
 
-      var body = new URLSearchParams();
-      new FormData(resForm).forEach(function (v, k) { body.append(k, v); });
       var picked = [].slice.call(resForm.querySelectorAll('.js-interest:checked'))
                      .map(function (x) { return x.value; });
-      body.set('interest', picked.join(' and '));
 
-      /* the same sign-up, into our own sheet. Fire and forget: if it fails the
-         form still posts where it always did. */
+      /* One request, to our own script. This form had the same fault as the
+         enquiry form: it posted to its action attribute, an old deployment
+         that no longer answers anything useful, and showed that answer to the
+         person while the real sign-up went through a second, silent call. */
       var val = function (n) {
         var el = resForm.querySelector('[name=' + n + ']');
         return el ? el.value.trim() : '';
       };
       var fb = resForm.querySelector('[name=filled_by]:checked');
       try {
-        askScript({
+        var out = await askScript({
           action: 'signup',
           source: resForm.dataset.sheetSource || 'Portal free account',
           role: fb && fb.value.indexOf('Parent') === 0 ? 'Parent' : 'Student',
@@ -346,20 +345,13 @@ window.TOPMARK = {
           marketing: false,
           cookieId: cookieGet(CFG.cookieName)
         });
-      } catch (err) { /* never block the form */ }
 
-      try {
-        var r = await fetch(resForm.getAttribute('action'), {
-          method: 'POST', body: body, headers: { Accept: 'application/json' }
-        });
-        if (!r.ok) throw new Error('bad status');
-        var data = {};
-        try { data = await r.json(); } catch (err) { data = {}; }
-        if (data && data.ok === false) {
-          say(data.error || 'Please check the form and try again.', 'err');
+        if (!out || out.ok === false) {
+          say((out && out.error) || 'Please check the form and try again.', 'err');
           if (btn) { btn.disabled = false; btn.textContent = label; }
           return;
         }
+
         var doneTitle = resForm.dataset.doneTitle || 'Thanks, that is in.';
         var doneBody = resForm.dataset.doneBody ||
           'We will write back within one working day.';
@@ -882,9 +874,6 @@ window.TOPMARK = {
     if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
     setStatus('', '');
 
-    var body = new URLSearchParams();
-    new FormData(enq).forEach(function (v, k) { body.append(k, v); });
-
     /* the sheet expects one name, one email and one phone. Prefer whichever
        person was filled in, student first, and send both sets as well so
        nothing typed is thrown away. */
@@ -895,34 +884,28 @@ window.TOPMARK = {
        filled in their child's name. */
     var who = filler() ? (filler() === 'Student' ? 'student' : 'parent')
             : (get('student_name') && get('student_email') ? 'student' : 'parent');
-    body.set('name', get(who + '_name'));
-    body.set('email', get(who + '_email'));
-    body.set('phone', get(who + '_phone') || get((who === 'student' ? 'parent' : 'student') + '_phone'));
-    body.set('filled_by', filler()
-      || (who === 'student' ? 'Student' : 'Parent or guardian'));
-
     var subjects = [].slice.call(enq.querySelectorAll('[name=subject_pick]:checked'))
                      .map(function (x) { return x.value; });
     var classes = enq.querySelector('[name=classes]:checked');
     var p = product();
     var detail = classes ? classes.value : subjects.join(', ');
-    body.delete('subject_pick');
-    body.set('interest', [p, detail].filter(Boolean).join(' - '));
     /* get() reads the first element with that name, and for a radio group that
        is the first button whether or not it is the chosen one, so this line used
        to label every enquiry 'Sign up'. Read the checked button. */
     var etype = (enq.querySelector('[name=enquiry_type]:checked') || {}).value || '';
-    body.set('resource', [p, etype, detail].filter(Boolean).join(' - '));
 
-    /* Every enquiry goes into our own sheet as well, whether or not the
-       optional marketing box was ticked: the Enquiries tab is a record of who
-       asked for what, and only a Y in its last column means somebody agreed to
-       marketing. Placed after the lines above because it reads the same
-       product, type and detail they do. Fire and forget: the enquiry itself
-       cannot be held up by it. */
+    /* One request, to our own script, and the page reacts to its answer.
+       It used to send two: this one, fire and forget, plus a post to the
+       form's action attribute, which still pointed at a dead deployment of an
+       older script. That one expected a resource request, so it answered every
+       enquiry with "Please choose which resource you would like." The enquiry
+       was reaching the sheet and failing in front of the person at the same
+       time. Every enquiry is recorded whether or not the optional marketing
+       box was ticked; only a Yes in the People tab means somebody agreed to
+       marketing. */
     var mkBox = enq.querySelector('[name=marketing]');
     try {
-      askScript({
+      var out = await askScript({
         action: 'signup',
         source: 'Enquiry form',
         role: who === 'student' ? 'Student' : 'Parent',
@@ -939,20 +922,13 @@ window.TOPMARK = {
         accountHolder: !!(enq.querySelector('[name=accountHolder]') || {}).checked,
         cookieId: cookieGet(CFG.cookieName)
       });
-    } catch (err) { /* never let the sheet write block the enquiry */ }
 
-    try {
-      var r = await fetch(enq.getAttribute('action'), {
-        method: 'POST', body: body, headers: { Accept: 'application/json' }
-      });
-      if (!r.ok) throw new Error('bad status');
-      var data = {};
-      try { data = await r.json(); } catch (err) { data = {}; }
-      if (data && data.ok === false) {
-        setStatus(data.error || 'Please check the form and try again.', 'err');
+      if (!out || out.ok === false) {
+        setStatus((out && out.error) || 'Please check the form and try again.', 'err');
         if (btn) { btn.disabled = false; btn.textContent = label; }
         return;
       }
+
       enq.innerHTML =
         '<div class="step" data-open="yes" style="text-align:center;padding:52px 26px">' +
         '<h2 class="h-sub">Thanks, that is with us.</h2>' +
