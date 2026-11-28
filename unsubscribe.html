@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unsubscribe | TopMark Tutors</title>
+<!--
+  Put this file at https://topmarktutors.com.au/unsubscribe.html
+
+  It does the unsubscribing itself, in the background, and shows its own
+  confirmation. It does NOT send the browser to script.google.com, because a
+  browser signed into more than one Google account rewrites that address to an
+  account-specific one that returns "page not found" — the unsubscribe still
+  happens, but the person is looking at a Google error page, which is the last
+  thing somebody annoyed enough to unsubscribe should see.
+
+  A fetch is not rewritten, so the address below is called directly.
+-->
+<style>
+  :root { --navy:#182c4d; --ink-soft:#5a6b85; --line:#dfe5ee; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+         color: var(--navy); max-width: 620px; margin: 12vh auto; padding: 0 20px;
+         line-height: 1.6; }
+  h1 { font-size: 30px; letter-spacing: -.02em; margin: 0 0 14px; }
+  p { margin: 0 0 14px; }
+  .small { font-size: 13px; color: var(--ink-soft); border-top: 1px solid var(--line);
+           padding-top: 14px; margin-top: 26px; }
+  a { color: var(--navy); }
+  .spin { display:inline-block; width:16px; height:16px; border:2px solid var(--line);
+          border-top-color: var(--navy); border-radius:50%; animation: s .8s linear infinite;
+          vertical-align:-3px; margin-right:8px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+</style>
+</head>
+<body>
+  <h1 id="title">Taking you off the list</h1>
+  <div id="msg"><p><span class="spin"></span>One moment.</p></div>
+
+  <p class="small">
+    TopMark Tutors &middot; Adelaide, South Australia &middot; 0450 113 766 &middot;
+    <a href="mailto:topmarktutors99@gmail.com">topmarktutors99@gmail.com</a>
+  </p>
+
+  <noscript>
+    <p>Your browser has JavaScript switched off, so this page cannot do it for you.
+      Email <a href="mailto:topmarktutors99@gmail.com">topmarktutors99@gmail.com</a>
+      or call 0450 113 766 and we will take you off the list ourselves, same day.</p>
+  </noscript>
+
+<script>
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwGetuZQGd6WNiqiOtxy08ke7BmSzQ1y6s2QFAPdVdfKmyiEEFJDCoeOiAleznt45XyYg/exec';
+
+  var title = document.getElementById('title');
+  var msg = document.getElementById('msg');
+  var p = new URLSearchParams(location.search);
+
+  function say(h, html) { title.textContent = h; msg.innerHTML = html; }
+
+  function byHand(why) {
+    say(why, '<p>Email <a href="mailto:topmarktutors99@gmail.com">' +
+      'topmarktutors99@gmail.com</a> or call 0450 113 766 and we will take you ' +
+      'off the list ourselves. No need to explain.</p>');
+  }
+
+  if (!p.get('e') || !p.get('t')) {
+    byHand('That link looks incomplete');
+  } else {
+    fetch(SCRIPT_URL + '?a=unsubjson&e=' + encodeURIComponent(p.get('e')) +
+          '&t=' + encodeURIComponent(p.get('t')))
+      .then(function (r) { return r.json(); })
+      .then(function (out) {
+        if (out && out.ok) {
+          say('You are unsubscribed',
+            '<p><strong>' + (out.email || 'That address') + '</strong> will not get ' +
+            'any more emails, texts or calls from us about tutoring.</p>' +
+            '<p>Anything you have already downloaded is yours to keep. If you ever ' +
+            'want back on, fill in a form on the site again.</p>' +
+            '<p><a href="https://topmarktutors.com.au">Back to topmarktutors.com.au</a></p>');
+        } else {
+          byHand('We could not read that link');
+        }
+      })
+      .catch(function () {
+        byHand('Something went wrong at our end');
+      });
+  }
+</script>
+</body>
+</html>

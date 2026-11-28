@@ -1,4 +1,9 @@
+# The resource files are handed out by the download form, not crawled.
+# Naming the folder here does reveal it, which on a public repository changes
+# nothing: what this buys is that the files stay out of search results, so
+# nobody arrives at a PDF without ever seeing the site.
 User-agent: *
-Allow: /
+Disallow: /files/
+Disallow: /assets/pdfs/
 
 Sitemap: https://topmarktutors.com.au/sitemap.xml

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | TopMark Tutors</title>
+<link rel="stylesheet" href="/assets/css/topmark.css">
+<!--
+  GitHub Pages has no redirect rules, and an old address ending .pdf cannot
+  hold an HTML redirect, because the browser downloads it as a file rather
+  than rendering it. This page catches both: anyone following one of the old
+  /assets/pdfs/ links is sent to the resources page, where the same file is
+  one press away, and everything else gets an ordinary not-found page.
+-->
+<script>
+  (function () {
+    var p = location.pathname;
+    if (p.indexOf('/assets/pdfs/') !== -1) {
+      location.replace('/resources.html?from=' +
+        encodeURIComponent(p.split('/').pop().replace(/\.pdf$/, '')));
+    }
+  })();
+</script>
+</head>
+<body>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div style="max-width:640px">
+          <p class="eyebrow">404</p>
+          <h1 class="display">That page has<br><span class="mark">moved on</span></h1>
+          <p class="lead">
+            The address you followed does not exist any more. The free resources
+            are all still here, and so is everything else.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-accent btn-lg" href="/resources.html">Free resources</a>
+            <a class="btn btn-outline btn-lg" href="/">Home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,1 +1,64 @@
-<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://topmarktutors.com.au/</loc></url><url><loc>https://topmarktutors.com.au/programs.html</loc></url><url><loc>https://topmarktutors.com.au/private-tutoring.html</loc></url><url><loc>https://topmarktutors.com.au/subject-mastery.html</loc></url><url><loc>https://topmarktutors.com.au/mentorship.html</loc></url><url><loc>https://topmarktutors.com.au/subjects.html</loc></url><url><loc>https://topmarktutors.com.au/about.html</loc></url><url><loc>https://topmarktutors.com.au/booking.html</loc></url><url><loc>https://topmarktutors.com.au/blog.html</loc><lastmod>2026-07-28</lastmod></url><url><loc>https://topmarktutors.com.au/blog-what-is-ucat.html</loc><lastmod>2026-07-28</lastmod></url><url><loc>https://topmarktutors.com.au/blog-what-is-atar-and-sace.html</loc><lastmod>2026-07-28</lastmod></url><url><loc>https://topmarktutors.com.au/blog-choose-tutor-adelaide.html</loc><lastmod>2026-07-28</lastmod></url><url><loc>https://topmarktutors.com.au/ucat.html</loc><lastmod>2026-10-14</lastmod></url><url><loc>https://topmarktutors.com.au/crash-course.html</loc><lastmod>2026-07-30</lastmod></url><url><loc>https://topmarktutors.com.au/privacy.html</loc><lastmod>2026-08-26</lastmod></url><url><loc>https://topmarktutors.com.au/resources.html</loc><lastmod>2026-08-31</lastmod></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The blog and the crash course page are deliberately absent. They are still in
+  the repository and still work if you open them directly, but nothing on the
+  site links to them and they carry a noindex tag, because they are not in use.
+  To bring one back: remove its noindex meta tag, add a <url> block here and
+  link it from the footer.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://topmarktutors.com.au/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/sace.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/ucat.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/private-tutoring.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/free-trial.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/resources.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/portal.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/contact.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/privacy.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+</urlset>
