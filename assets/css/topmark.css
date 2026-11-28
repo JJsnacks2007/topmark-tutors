@@ -1432,3 +1432,43 @@ img[src*="res-topmark"] { object-position: 50% 0%; }
   box-shadow: 0 0 0 3px var(--gold), 0 18px 40px rgba(24,44,77,.18);
   transition: box-shadow .3s ease;
 }
+
+/* ------------------------------------------------------------------ V64
+   The line under the submit button.
+
+   It carries what the first tick box used to carry. A notice is something
+   you have to be given, not something you can usefully be made to tick, so
+   it sits where the person is already looking when they decide to press:
+   directly under the button, in the same column, quiet but not hidden.
+   Small print that is genuinely small reads as something to skip, so this
+   is 14px rather than 12px, and the button's own name is bold inside it so
+   the sentence is obviously about the thing they are about to do. */
+.consent-line {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+.consent-line a { color: inherit; text-decoration: underline; padding: 0; display: inline; }
+.consent-line a:hover { color: var(--navy); }
+.band-navy .consent-line { color: rgba(255,255,255,.72); }
+.band-navy .consent-line a:hover { color: #fff; }
+
+/* A submit button carrying a sentence rather than a verb ("Agree and set up
+   my account") is wider than a 320px phone, and nowrap pushed the page
+   sideways. Below 400px the submit button is allowed to wrap and to fill the
+   column, which is what a primary action should do on a phone anyway. */
+@media (max-width: 400px) {
+  .step-foot .btn[type="submit"] {
+    white-space: normal;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* `.consent { display: flex }` was beating the hidden attribute, so the
+   account-holder question sat there from the start instead of appearing
+   with the marketing box it belongs to. An attribute selector is more
+   specific than the class, so this wins without !important. */
+.consent[hidden] { display: none; }
