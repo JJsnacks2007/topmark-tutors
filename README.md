@@ -1,3 +1,74 @@
+# TopMark Tutors website
+
+Static site, hand written, served by GitHub Pages from `main` at
+topmarktutors.com.au (see `CNAME`).
+
+## V25: the site was rebuilt (28 November 2026)
+
+The whole front end was replaced. The pages below are the site now; everything
+listed under the older version notes further down is either gone or parked.
+
+| Page | What it is |
+| --- | --- |
+| `index.html` | Home |
+| `sace.html` | SACE course, Year 11 and Year 12. Starts Saturday 30 January 2027 |
+| `ucat.html` | UCAT course with Haseef. Starts Saturday 5 December |
+| `private-tutoring.html` | One on one |
+| `free-trial.html` | The enquiry and sign-up form |
+| `portal.html` | What the student and parent portal looks like |
+| `resources.html` | The 26 free resources, behind the download form |
+| `contact.html` | Contact |
+| `privacy.html` | Privacy policy. Kept from the old site; the consent checkboxes link to it |
+| `404.html` | Not found, and it bounces old `/assets/pdfs/...` links to the resources page |
+| `unsubscribe.html` | Landing page for the unsubscribe link in our emails |
+
+Styles are `assets/css/topmark.css` and the script is `assets/js/app.js`. The
+old `assets/css/styles.css` and `assets/js/main.js` are still here because the
+parked pages below use them. Do not delete either while those pages exist.
+
+### The resource files moved
+
+They are at `files/9kx3m7/`, not `assets/pdfs/`, which is gone. Nothing on the
+site links straight to a file: `assets/js/app.js` posts to a Google Apps Script
+web app, which records the person and the consent in a private Google Sheet and
+only then returns the address of the file. On a public repository that is a
+speed bump rather than a lock, and it is meant to be one. The folder name is
+there so the files are not in Google and the old addresses stop working.
+
+### Parked pages
+
+`blog.html`, `blog-what-is-ucat.html`, `blog-what-is-atar-and-sace.html`,
+`blog-choose-tutor-adelaide.html` and `crash-course.html` are still here and
+still work if you open them directly, but they are not in use: nothing on the
+site links to them, they are out of `sitemap.xml`, and each carries
+`<meta name="robots" content="noindex,follow">`. They are also still on the old
+stylesheet, so their menus point at pages that no longer exist.
+
+To bring one back: remove its noindex tag, fix its header and footer links,
+add it to `sitemap.xml`, and link it from the new footer.
+
+### Removed in V25
+
+`about.html`, `booking.html`, `downloads.html`, `mentorship.html`,
+`programs.html`, `starter-kit.html`, `subject-mastery.html`, `subjects.html`,
+`workshop.html`, the six `ucat-*.html` landing pages, and `assets/pdfs/`.
+All of it is in the git history if any of it is wanted again.
+
+### Still to do
+
+- Google Analytics: `G-XXXXXXXXXX` is still a placeholder
+- The SACE venue, the private tutoring hourly rate and its lead time are still
+  marked FILL IN inside the Apps Script, so the confirmation emails leave those
+  lines out
+- The forms' `action` attribute points at an old, probably dead Apps Script
+  deployment. It is only used if JavaScript is off, in which case the enquiry is
+  lost either way, but it should be made honest
+
+---
+
+<details>
+<summary>Version notes from the old site, V1 to V24 (kept for history)</summary>
+
 # TopMark Tutors Website V3
 
 Updated with requested changes:
@@ -189,3 +260,6 @@ Favicon work aimed at the icon Google shows beside the search result.
 - site.webmanifest updated with absolute icon paths and a start_url.
 
 Note: Google refreshes search-result favicons on its own recrawl schedule, so the icon can take days to appear even though the files are correct. Requesting indexing for the homepage in Google Search Console is the fastest way to prompt it.
+
+
+</details>
