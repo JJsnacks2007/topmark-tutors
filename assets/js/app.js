@@ -774,9 +774,10 @@ window.TOPMARK = {
        need. The other column stays optional. */
     var mine = fillerCol();
     var onePerson = !!mine && personFilled(mine);
+    /* No box to tick any more: the notice that used to be a checkbox is a
+       line under the button, and the only box left is the optional one. */
     var year = enq.querySelector('[name=year_level]');
-    var consent = enq.querySelector('[name=consent]');
-    return onePerson && !!(year && year.value) && !!(consent && consent.checked);
+    return onePerson && !!(year && year.value);
   }
   function refresh() {
     steps.forEach(function (s) {
@@ -865,7 +866,7 @@ window.TOPMARK = {
       openStep(Number(bad.dataset.step));
       bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
       setStatus(Number(bad.dataset.step) === 4
-        ? 'Say who is filling this in, add that person\'s name and email, choose a year level and tick the box.'
+        ? 'Say who is filling this in, add that person\'s name and email and choose a year level.'
         : 'One section still needs an answer. It is open above.', 'err');
       return;
     }
