@@ -700,6 +700,35 @@ window.TOPMARK = {
     });
   }
 
+  /* Bring a step into view by its top, not its middle.
+
+     These used to call scrollIntoView with block:'center'. On a phone step 4
+     is taller than the screen, so centring it left its own first question,
+     the compulsory student-or-parent one, above the fold: the step opened and
+     the first thing in front of you was "Who should we write back to?". People
+     answered what they could see and missed the question above it.
+
+     The header is sticky, so the step has to clear it or the heading hides
+     behind it. Its height is measured rather than assumed. The measurement
+     happens in a frame callback because opening one step collapses another,
+     which moves the step we are aiming at. */
+  function revealStep(n) {
+    var t = stepEl(n);
+    if (!t) return;
+    var head = document.querySelector('.site-head');
+    var stuck = head && getComputedStyle(head).position === 'sticky';
+    var gap = (stuck ? head.offsetHeight : 0) + 12;
+    var go = function () {
+      var y = t.getBoundingClientRect().top + (window.pageYOffset || 0) - gap;
+      if (window.scrollTo.length === 0 || 'scrollBehavior' in document.documentElement.style) {
+        window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+      } else {
+        window.scrollTo(0, y < 0 ? 0 : y);
+      }
+    };
+    if (window.requestAnimationFrame) requestAnimationFrame(go); else go();
+  }
+
   /* ---------------------------------------------- what step 3 looks like */
   function applyBranches() {
     var p = product();
@@ -818,8 +847,7 @@ window.TOPMARK = {
       }
       setStatus('', '');
       openStep(Number(next.dataset.next));
-      var t = stepEl(Number(next.dataset.next));
-      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      revealStep(Number(next.dataset.next));
     }
   });
 
@@ -829,15 +857,13 @@ window.TOPMARK = {
       applyBranches();
       refresh();
       openStep(2);
-      var s2 = stepEl(2);
-      if (s2) s2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      revealStep(2);
       return;
     }
     if (e.target.name === 'enquiry_type') {
       refresh();
       openStep(3);
-      var s3 = stepEl(3);
-      if (s3) s3.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      revealStep(3);
       return;
     }
     if (e.target.name === 'completed_by') {
@@ -850,8 +876,7 @@ window.TOPMARK = {
     if (e.target.name === 'classes') {
       refresh();
       openStep(4);
-      var s4 = stepEl(4);
-      if (s4) s4.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      revealStep(4);
       return;
     }
     refresh();
@@ -864,7 +889,7 @@ window.TOPMARK = {
     var bad = steps.filter(function (s) { return !stepComplete(s); })[0];
     if (bad) {
       openStep(Number(bad.dataset.step));
-      bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      revealStep(Number(bad.dataset.step));
       setStatus(Number(bad.dataset.step) === 4
         ? 'Say who is filling this in, add that person\'s name and email and choose a year level.'
         : 'One section still needs an answer. It is open above.', 'err');
