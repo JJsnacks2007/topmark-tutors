@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/css/topmark.css?v=35">
+<link rel="stylesheet" href="assets/css/topmark.css?v=36">
 </head>
 <body>
 
@@ -107,6 +107,7 @@
             <p class="nav-menu-foot">
               First class free on the SACE and UCAT courses.
               <a href="free-trial.html">Book it</a>
+              or <a href="timetable.html">see the 2027 timetable</a>
             </p>
           </div>
         </div>
@@ -222,10 +223,10 @@
           you join.
         </p>
         <p class="muted" style="font-size:15.5px;line-height:1.6;margin-top:16px">
-          Classes start on <strong>Saturday 30 January 2027</strong>. Your day and
-          time depend on the group you are placed in, because the groups are built
-          around the subjects and year levels people sign up for. We confirm yours
-          with you before the first session.
+          Classes start on <strong>Saturday 30 January 2027</strong>. Every subject
+          runs twice a week and both classes cover the same ground, so you take
+          whichever day suits and you are not behind for missing the other. The
+          times are below.
         </p>
       </div>
 
@@ -262,8 +263,215 @@
 
       <p class="muted" style="margin-top:26px;font-size:15px;max-width:720px">
         Subjects: Physics, Chemistry, Mathematical Methods, Biology, Specialist
-        Mathematics, General Mathematics and English. Tell us which ones you are
-        doing and we will tell you which classes are running.
+        Mathematics, General Mathematics and English. If something you are doing
+        is not on the list, ask, and we will tell you plainly whether we cover it.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================== timetable -->
+  <section class="band-grey" id="timetable">
+    <div class="wrap">
+      <div style="max-width:720px">
+        <p class="eyebrow">2027 timetable</p>
+        <h2 class="h-section">When each class runs</h2>
+        <p class="lead">
+          Every class is live online and an hour long. Set your state and the
+          times below change with it, daylight saving included.
+        </p>
+      </div>
+      <div class="tt" data-timetable>
+        <div class="tt-controls">
+        <div class="tt-filters" role="group" aria-label="Show">
+          <button type="button" class="tt-chip is-on" data-tt-filter="all">Everything</button>
+          <button type="button" class="tt-chip" data-tt-filter="y11">Year 11</button>
+          <button type="button" class="tt-chip" data-tt-filter="y12">Year 12</button>
+        </div>
+        <div class="tt-zone">
+          <label for="saceZone">Show these times for</label>
+          <select id="saceZone" class="tt-select" data-tt-zone>
+            <option value="auto" selected>Where I am</option>
+            <option value="Australia/Adelaide">South Australia</option>
+            <option value="Australia/Sydney">New South Wales / ACT</option>
+            <option value="Australia/Melbourne">Victoria</option>
+            <option value="Australia/Brisbane">Queensland</option>
+            <option value="Australia/Hobart">Tasmania</option>
+            <option value="Australia/Darwin">Northern Territory</option>
+            <option value="Australia/Perth">Western Australia</option>
+          </select>
+          <p class="tt-zone-note" data-tt-note>All times below are Adelaide time.</p>
+        </div>
+        </div>
+        <div class="tt-day" data-tt-day="1">
+          <h3 class="tt-dayname">Monday</h3>
+          <ul class="tt-list">
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="1" data-start="17:00" data-end="18:00" datetime="2027-02-01T17:00:00+10:30">5:00pm &ndash; 6:00pm</time></span>
+              <span class="tt-what"><b>Biology</b><small>Year 11</small></span>
+              <span class="tt-who">Haseef</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="1" data-start="17:00" data-end="18:00" datetime="2027-02-01T17:00:00+10:30">5:00pm &ndash; 6:00pm</time></span>
+              <span class="tt-what"><b>English</b><small>Year 12</small></span>
+              <span class="tt-who">To be confirmed</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="1" data-start="18:00" data-end="19:00" datetime="2027-02-01T18:00:00+10:30">6:00pm &ndash; 7:00pm</time></span>
+              <span class="tt-what"><b>Biology</b><small>Year 12</small></span>
+              <span class="tt-who">Haseef</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="1" data-start="18:00" data-end="19:00" datetime="2027-02-01T18:00:00+10:30">6:00pm &ndash; 7:00pm</time></span>
+              <span class="tt-what"><b>Mathematical Methods</b><small>Year 11</small></span>
+              <span class="tt-who">Ali</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="1" data-start="19:15" data-end="20:15" datetime="2027-02-01T19:15:00+10:30">7:15pm &ndash; 8:15pm</time></span>
+              <span class="tt-what"><b>General Mathematics</b><small>Year 12</small></span>
+              <span class="tt-who">To be confirmed</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="1" data-start="19:15" data-end="20:15" datetime="2027-02-01T19:15:00+10:30">7:15pm &ndash; 8:15pm</time></span>
+              <span class="tt-what"><b>Physics</b><small>Year 11</small></span>
+              <span class="tt-who">Ahmed</span>
+            </li>
+          </ul>
+        </div>
+        <div class="tt-day" data-tt-day="2">
+          <h3 class="tt-dayname">Tuesday</h3>
+          <ul class="tt-list">
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="2" data-start="16:45" data-end="17:45" datetime="2027-02-02T16:45:00+10:30">4:45pm &ndash; 5:45pm</time></span>
+              <span class="tt-what"><b>Specialist Mathematics</b><small>Year 12</small></span>
+              <span class="tt-who">Jacob</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="2" data-start="17:00" data-end="18:00" datetime="2027-02-02T17:00:00+10:30">5:00pm &ndash; 6:00pm</time></span>
+              <span class="tt-what"><b>Biology</b><small>Year 11</small></span>
+              <span class="tt-who">Haseef</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="2" data-start="18:00" data-end="19:00" datetime="2027-02-02T18:00:00+10:30">6:00pm &ndash; 7:00pm</time></span>
+              <span class="tt-what"><b>English</b><small>Year 11</small></span>
+              <span class="tt-who">To be confirmed</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="2" data-start="18:00" data-end="19:00" datetime="2027-02-02T18:00:00+10:30">6:00pm &ndash; 7:00pm</time></span>
+              <span class="tt-what"><b>Mathematical Methods</b><small>Year 12</small></span>
+              <span class="tt-who">Jacob</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="2" data-start="19:15" data-end="20:15" datetime="2027-02-02T19:15:00+10:30">7:15pm &ndash; 8:15pm</time></span>
+              <span class="tt-what"><b>Chemistry</b><small>Year 12</small></span>
+              <span class="tt-who">Ali</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="2" data-start="19:15" data-end="20:15" datetime="2027-02-02T19:15:00+10:30">7:15pm &ndash; 8:15pm</time></span>
+              <span class="tt-what"><b>General Mathematics</b><small>Year 11</small></span>
+              <span class="tt-who">To be confirmed</span>
+            </li>
+          </ul>
+        </div>
+        <div class="tt-day" data-tt-day="3">
+          <h3 class="tt-dayname">Wednesday</h3>
+          <ul class="tt-list">
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="3" data-start="16:45" data-end="17:45" datetime="2027-02-03T16:45:00+10:30">4:45pm &ndash; 5:45pm</time></span>
+              <span class="tt-what"><b>Specialist Mathematics</b><small>Year 11</small></span>
+              <span class="tt-who">Jacob</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="3" data-start="17:00" data-end="18:00" datetime="2027-02-03T17:00:00+10:30">5:00pm &ndash; 6:00pm</time></span>
+              <span class="tt-what"><b>Chemistry</b><small>Year 12</small></span>
+              <span class="tt-who">Ali</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="3" data-start="18:00" data-end="19:00" datetime="2027-02-03T18:00:00+10:30">6:00pm &ndash; 7:00pm</time></span>
+              <span class="tt-what"><b>Mathematical Methods</b><small>Year 11</small></span>
+              <span class="tt-who">Ali</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="3" data-start="18:00" data-end="19:00" datetime="2027-02-03T18:00:00+10:30">6:00pm &ndash; 7:00pm</time></span>
+              <span class="tt-what"><b>Mathematical Methods</b><small>Year 12</small></span>
+              <span class="tt-who">Jacob</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="3" data-start="19:15" data-end="20:15" datetime="2027-02-03T19:15:00+10:30">7:15pm &ndash; 8:15pm</time></span>
+              <span class="tt-what"><b>Chemistry</b><small>Year 11</small></span>
+              <span class="tt-who">Ali</span>
+            </li>
+          </ul>
+        </div>
+        <div class="tt-day" data-tt-day="4">
+          <h3 class="tt-dayname">Thursday</h3>
+          <ul class="tt-list">
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="4" data-start="17:00" data-end="18:00" datetime="2027-02-04T17:00:00+10:30">5:00pm &ndash; 6:00pm</time></span>
+              <span class="tt-what"><b>Biology</b><small>Year 12</small></span>
+              <span class="tt-who">Haseef</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="4" data-start="17:00" data-end="18:00" datetime="2027-02-04T17:00:00+10:30">5:00pm &ndash; 6:00pm</time></span>
+              <span class="tt-what"><b>Physics</b><small>Year 11</small></span>
+              <span class="tt-who">Ahmed</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="4" data-start="18:00" data-end="19:00" datetime="2027-02-04T18:00:00+10:30">6:00pm &ndash; 7:00pm</time></span>
+              <span class="tt-what"><b>General Mathematics</b><small>Year 11</small></span>
+              <span class="tt-who">To be confirmed</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="4" data-start="18:00" data-end="19:00" datetime="2027-02-04T18:00:00+10:30">6:00pm &ndash; 7:00pm</time></span>
+              <span class="tt-what"><b>Physics</b><small>Year 12</small></span>
+              <span class="tt-who">Ahmed</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="4" data-start="19:15" data-end="20:15" datetime="2027-02-04T19:15:00+10:30">7:15pm &ndash; 8:15pm</time></span>
+              <span class="tt-what"><b>English</b><small>Year 11</small></span>
+              <span class="tt-who">To be confirmed</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="4" data-start="19:15" data-end="20:15" datetime="2027-02-04T19:15:00+10:30">7:15pm &ndash; 8:15pm</time></span>
+              <span class="tt-what"><b>General Mathematics</b><small>Year 12</small></span>
+              <span class="tt-who">To be confirmed</span>
+            </li>
+          </ul>
+        </div>
+        <div class="tt-day" data-tt-day="6">
+          <h3 class="tt-dayname">Saturday</h3>
+          <ul class="tt-list">
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="6" data-start="09:15" data-end="10:15" datetime="2027-01-30T09:15:00+10:30">9:15am &ndash; 10:15am</time></span>
+              <span class="tt-what"><b>Physics</b><small>Year 12</small></span>
+              <span class="tt-who">Ahmed</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="6" data-start="11:15" data-end="12:15" datetime="2027-01-30T11:15:00+10:30">11:15am &ndash; 12:15pm</time></span>
+              <span class="tt-what"><b>Chemistry</b><small>Year 11</small></span>
+              <span class="tt-who">Ali</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="6" data-start="12:45" data-end="13:45" datetime="2027-01-30T12:45:00+10:30">12:45pm &ndash; 1:45pm</time></span>
+              <span class="tt-what"><b>English</b><small>Year 12</small></span>
+              <span class="tt-who">To be confirmed</span>
+            </li>
+            <li class="tt-row" data-track="y11">
+              <span class="tt-time"><time data-day="6" data-start="12:45" data-end="13:45" datetime="2027-01-30T12:45:00+10:30">12:45pm &ndash; 1:45pm</time></span>
+              <span class="tt-what"><b>Specialist Mathematics</b><small>Year 11</small></span>
+              <span class="tt-who">Jacob</span>
+            </li>
+            <li class="tt-row" data-track="y12">
+              <span class="tt-time"><time data-day="6" data-start="14:00" data-end="15:00" datetime="2027-01-30T14:00:00+10:30">2:00pm &ndash; 3:00pm</time></span>
+              <span class="tt-what"><b>Specialist Mathematics</b><small>Year 12</small></span>
+              <span class="tt-who">Jacob</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:28px;font-size:15px;max-width:720px">
+        Also doing UCAT? Two of these run into it.
+        <a href="timetable.html" style="padding:0;display:inline">See the whole
+        timetable</a>, or tell us when you enquire and we will work it out with you.
       </p>
     </div>
   </section>
@@ -444,7 +652,7 @@
                       timing, with your practice tests marked and returned.</span>
                   </label>
                 </div>
-                <p class="form-note">Your first class is free whichever you pick.</p>
+                <p class="form-note">Your first class is free whichever you pick. <a href="timetable.html" target="_blank" rel="noopener" style="padding:0;display:inline">See the 2027 timetable</a> to check the times.</p>
               </div>
 
               <!-- 3b, SACE and Private Tutoring -->
@@ -459,7 +667,8 @@
                 <label class="picker picker-slim"><input type="checkbox" name="subject_pick" value="General Mathematics"><span><b>General Mathematics</b></span></label>
                 <label class="picker picker-slim"><input type="checkbox" name="subject_pick" value="English"><span><b>English</b></span></label>
                 </div>
-                <p class="form-note">Pick as many as you are doing.</p>
+                <p class="form-note">Pick as many as you are doing.
+                  <a href="timetable.html" target="_blank" rel="noopener" style="padding:0;display:inline">See the 2027 timetable</a> to see when each one runs.</p>
               </div>
               <div class="branch" data-for="Private Tutoring" hidden>
                 <p class="step-q">Which subjects?</p>
@@ -743,6 +952,7 @@
         <a href="ucat.html">UCAT Course</a>
         <a href="sace.html">SACE Course</a>
         <a href="private-tutoring.html">Private Tutoring</a>
+        <a href="timetable.html">2027 timetable</a>
         <a href="resources.html">Free resources</a>
       </div>
       <div>
@@ -766,6 +976,6 @@
   </div>
 </footer>
 
-<script src="assets/js/app.js?v=35"></script>
+<script src="assets/js/app.js?v=36"></script>
 </body>
 </html>
