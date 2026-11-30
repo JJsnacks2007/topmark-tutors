@@ -343,6 +343,7 @@ window.TOPMARK = {
           phone: val('phone'),
           detail: picked.join(' and '),
           marketing: false,
+          timezone: tmZone(),
           cookieId: cookieGet(CFG.cookieName)
         });
 
@@ -385,7 +386,17 @@ window.TOPMARK = {
   */
   var CFG = window.TOPMARK || {};
 
-  function cookieGet(name) {
+  /* Where the person filling in a form is, as an IANA zone name. Used so the
+   confirmation email can give class times in their own state rather than in
+   ours. An empty string if the browser will not say, and the mail script
+   falls back to Adelaide in that case rather than guessing. */
+function tmZone() {
+  try {
+    return (Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
+  } catch (e) { return ''; }
+}
+
+function cookieGet(name) {
     var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
     return m ? decodeURIComponent(m.pop()) : '';
   }
@@ -946,6 +957,7 @@ window.TOPMARK = {
         message: get('message'),
         marketing: !!(mkBox && mkBox.checked),
         accountHolder: !!(enq.querySelector('[name=accountHolder]') || {}).checked,
+        timezone: tmZone(),
         cookieId: cookieGet(CFG.cookieName)
       });
 
@@ -974,4 +986,232 @@ window.TOPMARK = {
   var hadPreset = applyBranches();
   refresh();
   openStep(enq.dataset.preset && hadPreset ? 2 : 1);
+})();
+
+
+/* ===================================================================== V65
+   The timetable: one set of times, shown in whichever state you are in.
+   See build_ttjs.py for why there is no table of offsets anywhere below. */
+(function () {
+  var blocks = document.querySelectorAll('[data-timetable]');
+  if (!blocks.length) return;
+
+  var HOME = 'Australia/Adelaide';
+  var KEY = 'tm-tz';
+  var DAYNAME = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var STATE = {
+    'Australia/Adelaide': 'South Australia',
+    'Australia/Sydney': 'New South Wales',
+    'Australia/Melbourne': 'Victoria',
+    'Australia/Brisbane': 'Queensland',
+    'Australia/Hobart': 'Tasmania',
+    'Australia/Darwin': 'Northern Territory',
+    'Australia/Perth': 'Western Australia'
+  };
+  /* Only used if the browser will not give an abbreviation of its own. */
+  var FALLBACK = {
+    'Australia/Sydney': ['AEST', 'AEDT'],
+    'Australia/Melbourne': ['AEST', 'AEDT'],
+    'Australia/Hobart': ['AEST', 'AEDT'],
+    'Australia/Brisbane': ['AEST', 'AEST'],
+    'Australia/Adelaide': ['ACST', 'ACDT'],
+    'Australia/Darwin': ['ACST', 'ACST'],
+    'Australia/Perth': ['AWST', 'AWST']
+  };
+
+  /* Can this browser do named time zones at all? Everything since about 2015
+     can. If it cannot, the Adelaide text already in the markup stays, which is
+     correct, just not converted, and the picker is removed so nothing on the
+     page offers something it cannot deliver. */
+  var CAN = (function () {
+    try {
+      new Intl.DateTimeFormat('en-AU', { timeZone: HOME }).format(new Date());
+      return !!Intl.DateTimeFormat.prototype.formatToParts;
+    } catch (e) { return false; }
+  })();
+
+  /* How far ahead of UTC a zone is, in minutes, at one instant. */
+  function offsetAt(ms, tz) {
+    var f = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, hour12: false, year: 'numeric', month: '2-digit',
+      day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
+    var p = {};
+    f.formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+    var asIfUTC = Date.UTC(+p.year, p.month - 1, +p.day,
+      p.hour === '24' ? 0 : +p.hour, +p.minute, +p.second);
+    return Math.round((asIfUTC - ms) / 60000);
+  }
+
+  /* A wall clock time in a named zone, as a real instant. Guess, then correct;
+     twice, because the first correction can cross a daylight saving boundary
+     and need correcting again. */
+  function tmInstant(y, mo, d, hh, mm, tz) {
+    var ms = Date.UTC(y, mo, d, hh, mm);
+    for (var i = 0; i < 2; i++) ms = Date.UTC(y, mo, d, hh, mm) - offsetAt(ms, tz) * 60000;
+    return new Date(ms);
+  }
+
+  /* Today's date in Adelaide, whatever the visitor's own clock says. */
+  function homeToday() {
+    var f = new Intl.DateTimeFormat('en-CA', {
+      timeZone: HOME, year: 'numeric', month: '2-digit', day: '2-digit'
+    });
+    var p = f.format(new Date()).split('-');
+    return [+p[0], +p[1] - 1, +p[2]];
+  }
+
+  /* Which day of the week it is in Adelaide, 1 Monday to 7 Sunday. */
+  function homeDow() {
+    var s = new Intl.DateTimeFormat('en-US', { timeZone: HOME, weekday: 'short' })
+      .format(new Date());
+    var i = DAYNAME.indexOf(s);
+    return i <= 0 ? 7 : i;
+  }
+
+  /* The next time this weekly class runs, as an instant. Recomputed on every
+     visit, which is what keeps the conversion right across a daylight saving
+     change rather than only in the week this page was written. */
+  function nextRun(day, hhmm) {
+    var t = homeToday();
+    var ahead = (day - homeDow() + 7) % 7;
+    var hm = hhmm.split(':');
+    return tmInstant(t[0], t[1], t[2] + ahead, +hm[0], +hm[1], HOME);
+  }
+
+  function parts(date, tz) {
+    var f = new Intl.DateTimeFormat('en-AU', {
+      timeZone: tz, weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true
+    });
+    var o = {};
+    f.formatToParts(date).forEach(function (x) { o[x.type] = x.value; });
+    return {
+      day: o.weekday,
+      time: o.hour + ':' + o.minute + String(o.dayPeriod || '').toLowerCase().replace(/[^apm]/g, '')
+    };
+  }
+
+  /* The abbreviation. Ask the browser; if it answers with something like
+     GMT+10:30 rather than ACDT, fall back to naming it ourselves, choosing
+     between standard and daylight by comparing against this zone's own
+     midwinter offset. */
+  function abbr(date, tz) {
+    try {
+      var f = new Intl.DateTimeFormat('en-AU', { timeZone: tz, timeZoneName: 'short' });
+      var got = '';
+      f.formatToParts(date).forEach(function (x) {
+        if (x.type === 'timeZoneName') got = x.value;
+      });
+      if (/^[A-Z]{3,5}$/.test(got)) return got;
+    } catch (e) { /* fall through */ }
+    var pair = FALLBACK[tz];
+    if (!pair) return '';
+    var july = offsetAt(Date.UTC(date.getUTCFullYear(), 6, 1), tz);
+    return offsetAt(date.getTime(), tz) > july ? pair[1] : pair[0];
+  }
+
+  function render(root, tz) {
+    var sample = null;
+    root.querySelectorAll('time[data-day]').forEach(function (el) {
+      var day = +el.getAttribute('data-day');
+      var a = nextRun(day, el.getAttribute('data-start'));
+      var b = nextRun(day, el.getAttribute('data-end'));
+      /* A class that ends after midnight would land on the following day, so
+         the end is pulled from the start rather than computed on its own. */
+      if (b < a) b = new Date(a.getTime() + 60 * 60000);
+      var pa = parts(a, tz), pb = parts(b, tz);
+      if (!sample) sample = a;
+      var owner = root.querySelector('[data-tt-day="' + day + '"] .tt-dayname');
+      var sameDay = owner && owner.textContent.trim().slice(0, 3) === pa.day;
+      el.textContent = (sameDay ? '' : pa.day + ' ') + pa.time + ' – ' + pb.time;
+    });
+
+    var note = root.querySelector('[data-tt-note]');
+    if (!note || !sample) return;
+    var where = STATE[tz];
+    var tag = abbr(sample, tz);
+    if (tz === HOME) {
+      note.textContent = 'Shown in Adelaide time' + (tag ? ' (' + tag + ')' : '') + '.';
+      return;
+    }
+    var gap = offsetAt(sample.getTime(), tz) - offsetAt(sample.getTime(), HOME);
+    var word;
+    if (!gap) {
+      word = 'the same as Adelaide right now';
+    } else {
+      var mins = Math.abs(gap), h = Math.floor(mins / 60), m = mins % 60, bits = [];
+      if (h) bits.push(h + (h === 1 ? ' hour' : ' hours'));
+      if (m) bits.push(m + ' minutes');
+      word = bits.join(' and ') + (gap > 0 ? ' ahead of Adelaide' : ' behind Adelaide');
+    }
+    note.textContent = 'Shown in ' + (where || 'your') + ' time'
+      + (tag ? ' (' + tag + ')' : '') + ', which is ' + word + '.';
+  }
+
+  function pick(sel) {
+    var v = sel.value;
+    if (v !== 'auto') return v;
+    var guess = '';
+    try { guess = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return guess || HOME;
+  }
+
+  blocks.forEach(function (root) {
+    var sel = root.querySelector('[data-tt-zone]');
+
+    /* No named time zones in this browser: leave the Adelaide times that are
+       already in the markup, and take the picker away rather than offer a
+       choice the page cannot honour. The filter below still works. */
+    if (!CAN) {
+      var zone = root.querySelector('.tt-zone');
+      if (zone) zone.remove();
+      sel = null;
+    }
+
+    if (sel) {
+      /* A choice made on the SACE page should still hold on the UCAT page. */
+      var saved = '';
+      try { saved = window.localStorage.getItem(KEY) || ''; } catch (e) {}
+      if (saved) {
+        var ok = false;
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === saved) ok = true;
+        }
+        if (ok) sel.value = saved;
+      }
+      /* If the browser puts the visitor in a state that is on the list, name
+         that state in the first option rather than leaving it as "Where I am",
+         so the label and the times agree. */
+      var auto = sel.options[0];
+      var guess = pick(sel);
+      if (auto && auto.value === 'auto' && STATE[guess]) {
+        auto.textContent = STATE[guess] + ' (where you are)';
+      }
+      sel.addEventListener('change', function () {
+        try { window.localStorage.setItem(KEY, sel.value); } catch (e) {}
+        document.querySelectorAll('[data-timetable]').forEach(function (other) {
+          var s = other.querySelector('[data-tt-zone]');
+          if (s && s !== sel) s.value = sel.value;
+          render(other, pick(s || sel));
+        });
+      });
+      render(root, pick(sel));
+    }
+
+    var chips = root.querySelectorAll('[data-tt-filter]');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var want = chip.getAttribute('data-tt-filter');
+        chips.forEach(function (c) { c.classList.toggle('is-on', c === chip); });
+        root.querySelectorAll('.tt-row').forEach(function (row) {
+          row.hidden = want !== 'all' && row.getAttribute('data-track') !== want;
+        });
+        /* A day with nothing left in it should go, not sit there empty. */
+        root.querySelectorAll('.tt-day').forEach(function (dayEl) {
+          var live = dayEl.querySelectorAll('.tt-row:not([hidden])').length;
+          dayEl.hidden = !live;
+        });
+      });
+    });
+  });
 })();
