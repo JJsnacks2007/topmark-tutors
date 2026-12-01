@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/css/topmark.css?v=36">
+<link rel="stylesheet" href="assets/css/topmark.css?v=37">
 </head>
 <body>
 
@@ -225,10 +225,11 @@
     <div class="wrap">
       <div style="max-width:720px">
         <p class="eyebrow">The format</p>
-        <h2 class="h-section">Two classes a week. Take either, or both.</h2>
+        <h2 class="h-section">Two classes a week, and the second is the one that counts.</h2>
         <p class="lead">
           The lecture teaches the content. The workshop puts it under the clock.
-          Your first class is free whichever one you start with.
+          Take the lecture on its own, or take both. Your first class is free
+          either way.
         </p>
       </div>
 
@@ -257,7 +258,7 @@
           <ul class="tt-list">
             <li class="tt-row" data-track="ucat">
               <span class="tt-time"><time data-day="1" data-start="19:00" data-end="20:00" datetime="2026-12-07T19:00:00+10:30">7:00pm &ndash; 8:00pm</time></span>
-              <span class="tt-what"><b>UCAT Workshop</b><small>UCAT</small></span>
+              <span class="tt-what"><b>UCAT Workshop, group 1</b><small>UCAT</small></span>
               <span class="tt-who">Haseef</span>
             </li>
           </ul>
@@ -267,7 +268,7 @@
           <ul class="tt-list">
             <li class="tt-row" data-track="ucat">
               <span class="tt-time"><time data-day="3" data-start="19:30" data-end="20:30" datetime="2026-12-09T19:30:00+10:30">7:30pm &ndash; 8:30pm</time></span>
-              <span class="tt-what"><b>UCAT Workshop</b><small>UCAT</small></span>
+              <span class="tt-what"><b>UCAT Workshop, group 2</b><small>UCAT</small></span>
               <span class="tt-who">Haseef</span>
             </li>
           </ul>
@@ -283,6 +284,14 @@
           </ul>
         </div>
       </div>
+
+      <p class="muted" style="max-width:720px;margin-top:18px;font-size:15px">
+        You take <strong>one lecture and one workshop</strong> a week. The
+        workshop runs twice because it runs as two groups, not because you come
+        to both &mdash; we tell you which group you are in before your first one.
+        <a href="timetable.html" style="padding:0;display:inline">See the whole
+        timetable</a>, in your own state's time.
+      </p>
 
       <div class="prod-grid" style="grid-template-columns:1fr 1fr;margin-top:34px">
         <article class="prod" style="padding:28px">
@@ -353,7 +362,7 @@
         </p>
       </div>
 
-      <div class="prices">
+      <div class="prices prices-2">
         <div class="price">
           <div class="tag">Lecture class</div>
           <div class="amt">$35<sub>/ class</sub></div>
@@ -366,15 +375,8 @@
           <div class="tag">Both classes</div>
           <div class="amt">$75<sub>/ week</sub></div>
           <p>Learn it in the lecture, then use it in the workshop the same week.
-            Separately the two come to $80.</p>
+            This is where the score actually moves.</p>
           <a class="btn btn-accent" href="free-trial.html">Start free</a>
-        </div>
-        <div class="price">
-          <div class="tag">Workshop class</div>
-          <div class="amt">$45<sub>/ class</sub></div>
-          <p>A small group working questions under real timing, with your practice
-            tests marked and returned.</p>
-          <a class="btn btn-outline" href="free-trial.html">Start free</a>
         </div>
       </div>
 
@@ -488,7 +490,7 @@
               <!-- 3a, UCAT only -->
               <div class="branch" data-for="UCAT Course" hidden>
                 <p class="step-q">Which classes?</p>
-                <div class="picks">
+                <div class="picks picks-2">
                   <label class="pick">
                     <input type="radio" name="classes" value="Lecture class">
                     <span class="tag">Lecture class</span>
@@ -502,14 +504,7 @@
                     <span class="tag">Both classes</span>
                     <span class="amt">$75<sub>/ week</sub></span>
                     <span class="pick-p">Learn it in the lecture, then use it in the
-                      workshop the same week. Separately the two come to $80.</span>
-                  </label>
-                  <label class="pick">
-                    <input type="radio" name="classes" value="Workshop class">
-                    <span class="tag">Workshop class</span>
-                    <span class="amt">$45<sub>/ class</sub></span>
-                    <span class="pick-p">A small group working questions under real
-                      timing, with your practice tests marked and returned.</span>
+                      workshop the same week. This is where the score actually moves.</span>
                   </label>
                 </div>
                 <p class="form-note">Your first class is free whichever you pick. <a href="timetable.html" target="_blank" rel="noopener" style="padding:0;display:inline">See the 2027 timetable</a> to check the times.</p>
