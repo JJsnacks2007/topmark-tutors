@@ -1602,3 +1602,27 @@ html:not(.js) .tt-filters { display: none; }
   .tt-who { text-align: left; }
   .tt-time { font-size: 15px; }
 }
+
+/* ------------------------------------------------------------------ V66
+   Two UCAT options instead of three.
+
+   Both grids were repeat(3, 1fr). Dropping a card from a three column grid
+   leaves a hole rather than a pair, so these make the pair a pair. The
+   pricing grid is also capped: two cards across the full 1240px would be
+   about 612px each, and a price card that wide stops reading as a card. */
+.picks-2 { grid-template-columns: repeat(2, 1fr); }
+.prices-2 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 840px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* These sit after the site's own breakpoints, so they have to repeat them or
+   they win at every width and push the page sideways on a phone. .prices
+   collapses at 1080px and .picks at 760px; the two-up versions follow. */
+@media (max-width: 1080px) {
+  .prices-2 { grid-template-columns: 1fr; max-width: 520px; }
+}
+@media (max-width: 760px) {
+  .picks-2 { grid-template-columns: 1fr; }
+}
