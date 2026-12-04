@@ -1626,3 +1626,37 @@ html:not(.js) .tt-filters { display: none; }
 @media (max-width: 760px) {
   .picks-2 { grid-template-columns: 1fr; }
 }
+
+/* ------------------------------------------------------------------ V67
+   The privacy policy's prose.
+
+   A policy is only useful if somebody reads it, and the thing that stops
+   people reading one is a wall of 15px text running the full width of a
+   1240px page. So: a measure of about 68 characters, generous space between
+   paragraphs, and headings with enough room above them that the page can be
+   skimmed to the section you actually came for. */
+.legal { max-width: 68ch; }
+.legal h2 {
+  font-size: 23px;
+  line-height: 1.22;
+  letter-spacing: -.012em;
+  color: var(--navy);
+  margin: 42px 0 0;
+}
+.legal h2:first-child { margin-top: 0; }
+.legal p, .legal li {
+  font-size: 16.5px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+.legal p { margin: 14px 0 0; }
+.legal strong { color: var(--ink); font-weight: 650; }
+.legal ul { margin: 14px 0 0; padding-left: 22px; }
+.legal li { margin-bottom: 9px; }
+.legal a { color: var(--navy); text-decoration: underline; padding: 0; display: inline; }
+.legal a:hover { color: var(--gold-text); }
+
+@media (max-width: 760px) {
+  .legal h2 { font-size: 21px; margin-top: 34px; }
+  .legal p, .legal li { font-size: 16px; }
+}
