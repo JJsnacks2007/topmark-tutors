@@ -353,6 +353,13 @@ window.TOPMARK = {
           return;
         }
 
+        try {
+          if (window.fbq) {
+            fbq('track', 'CompleteRegistration', { content_name: 'Resource' },
+                { eventID: 'res-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
+          }
+        } catch (px) {}
+
         var doneTitle = resForm.dataset.doneTitle || 'Thanks, that is in.';
         var doneBody = resForm.dataset.doneBody ||
           'We will write back within one working day.';
@@ -966,6 +973,16 @@ function cookieGet(name) {
         if (btn) { btn.disabled = false; btn.textContent = label; }
         return;
       }
+
+      /* Tell Meta a real sign-up happened (pixel 1854738782571324), so the ad
+         campaigns optimise for people who actually enquire. Fires once, only
+         after the script has saved the enquiry. */
+      try {
+        if (window.fbq) {
+          fbq('track', 'Lead', { content_name: p || 'Enquiry', content_category: etype || 'Sign up' },
+              { eventID: 'enq-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
+        }
+      } catch (px) {}
 
       enq.innerHTML =
         '<div class="step" data-open="yes" style="text-align:center;padding:52px 26px">' +
