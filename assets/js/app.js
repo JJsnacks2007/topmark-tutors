@@ -355,8 +355,8 @@ window.TOPMARK = {
 
         try {
           if (window.fbq) {
-            fbq('track', 'CompleteRegistration', { content_name: 'Resource' },
-                { eventID: 'res-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
+            fbq('track', 'CompleteRegistration', { content_name: 'Portal account' },
+                { eventID: 'portal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
           }
         } catch (px) {}
 
@@ -659,6 +659,14 @@ function cookieGet(name) {
         }
         /* only now, once a consent record exists, is the browser remembered */
         cookieSet(CFG.cookieName, id, CFG.cookieDays);
+        /* Tell Meta a resource was downloaded. A separate event from Lead, so
+           free downloads are never counted as sign-ups. */
+        try {
+          if (window.fbq) {
+            fbq('track', 'CompleteRegistration', { content_name: 'Resource', content_category: wanted || '' },
+                { eventID: 'res-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
+          }
+        } catch (px) {}
         gate.close();
         startDownload(out.url);
         toastSay(out.message || 'Downloading now, and we have emailed you a copy.');
