@@ -769,8 +769,25 @@ function cookieGet(name) {
         [].forEach.call(br.querySelectorAll('input'), function (i) { i.checked = false; });
       }
     });
-    var label = p === 'UCAT Course' ? 'Which classes?'
-              : p ? 'Which subjects?' : 'The detail';
+    /* The SACE branch asks two things now, a plan and the subjects, but only
+       on the pages that have been rebuilt. Read the branch rather than the
+       product, so a page still carrying the old single-question branch is not
+       given a heading that promises a question it does not ask. */
+    /* The year level step is a branch too, and it comes first on the page, so
+       "the visible branch" is not specific enough: this heading belongs to the
+       branch that asks about classes or subjects. */
+    var shown = [].slice.call(enq.querySelectorAll('.branch')).filter(function (b) {
+      return !b.hidden
+        && (b.querySelector('[name=classes]') || b.querySelector('[name=subject_pick]'));
+    })[0];
+    var label = 'The detail';
+    if (shown) {
+      var hasPlan = !!shown.querySelector('[name=classes]');
+      var hasSubjects = !!shown.querySelector('[name=subject_pick]');
+      label = hasPlan && hasSubjects ? 'Your plan and subjects'
+            : hasPlan ? 'Which classes?'
+            : hasSubjects ? 'Which subjects?' : 'The detail';
+    }
     [].forEach.call(enq.querySelectorAll('.js-step3-label'), function (e) { e.textContent = label; });
     var rail3 = document.querySelector('.js-rail3');
     if (rail3) rail3.textContent = p === 'UCAT Course' ? 'Which classes' : 'Which subjects';
@@ -800,6 +817,73 @@ function cookieGet(name) {
     });
   }
 
+  /* ------------------------------------- what a step is, by what it holds
+
+     A step used to be known by its number, and the number was written into
+     this file in eight places. That was fine while every page had the same
+     four steps. The SACE pages now have a fifth, the year level, asked before
+     the subjects because it sets the price; the other pages do not have it.
+     One number no longer means the same thing on two pages served by this one
+     file, and a half-deployed site would have each page off by one.
+
+     So nothing below counts steps. It asks what a step contains, which is
+     true on a four-step page and a five-step one, before and after a deploy. */
+  function stepOf(el) { return el.closest('.step'); }
+
+  function visibleBranch(s) {
+    var brs = [].slice.call(s.querySelectorAll('.branch'));
+    if (!brs.length) return undefined;            /* not a branching step */
+    for (var i = 0; i < brs.length; i++) {
+      if (!brs[i].hidden) return brs[i];
+    }
+    return null;                                  /* nothing here applies */
+  }
+
+  /* A step with branches, none of which match the chosen product, is not a
+     step this person has to answer: it is skipped rather than shown empty. */
+  function applies(s) { return visibleBranch(s) !== null; }
+
+  function answered(scope) {
+    /* A group is required when its container says so. On a page built before
+       that attribute existed, fall back to the old rule: one answer anywhere
+       in the branch. That is what keeps the live pages working while only
+       some of them have been redeployed. */
+    var need = [].slice.call(scope.querySelectorAll('[data-require-one]'));
+    if (!need.length) return !!scope.querySelector('input:checked');
+    for (var i = 0; i < need.length; i++) {
+      if (!need[i].querySelector('input:checked')) return false;
+    }
+    return true;
+  }
+
+  function nextStep(from) {
+    for (var j = steps.indexOf(from) + 1; j < steps.length; j++) {
+      if (applies(steps[j])) return steps[j];
+    }
+    return null;
+  }
+  function goTo(s) {
+    if (!s) return;
+    openStep(Number(s.dataset.step));
+    revealStep(Number(s.dataset.step));
+  }
+
+  /* The year level is asked twice on the SACE pages: once up front, where it
+     decides which price the person is looking at, and once in the details
+     where it has always been. Asking twice and keeping two answers is how a
+     form ends up contradicting itself, so the first fills the second, and the
+     second still wins if somebody changes it. */
+  function syncYear(v) {
+    var sel = enq.querySelector('select[name=year_level]');
+    if (!sel || !v) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === v || sel.options[i].text === v) {
+        sel.value = sel.options[i].value;
+        return;
+      }
+    }
+  }
+
   /* --------------------------------------------- is a step complete yet */
   function filler() {
     var f = enq.querySelector('[name=completed_by]:checked');
@@ -817,22 +901,23 @@ function cookieGet(name) {
     return !!(n && e && n.value.trim() && e.value.trim());
   }
   function stepComplete(s) {
-    var n = Number(s.dataset.step);
-    if (n === 1) return !!product();
-    if (n === 2) return !!enq.querySelector('[name=enquiry_type]:checked');
-    if (n === 3) {
-      var br = enq.querySelector('.branch[data-for="' + product() + '"]');
-      if (!br) return false;
-      return !!br.querySelector('input:checked');
+    if (s.querySelector('[name=product]')) return !!product();
+    if (s.querySelector('[name=enquiry_type]')) {
+      return !!enq.querySelector('[name=enquiry_type]:checked');
     }
-    /* whoever said they are filling it in is the person whose details we
-       need. The other column stays optional. */
-    var mine = fillerCol();
-    var onePerson = !!mine && personFilled(mine);
-    /* No box to tick any more: the notice that used to be a checkbox is a
-       line under the button, and the only box left is the optional one. */
-    var year = enq.querySelector('[name=year_level]');
-    return onePerson && !!(year && year.value);
+    if (s.querySelector('[name=completed_by]')) {
+      /* whoever said they are filling it in is the person whose details we
+         need. The other column stays optional. */
+      var mine = fillerCol();
+      var onePerson = !!mine && personFilled(mine);
+      /* No box to tick any more: the notice that used to be a checkbox is a
+         line under the button, and the only box left is the optional one. */
+      var year = enq.querySelector('[name=year_level]');
+      return onePerson && !!(year && year.value);
+    }
+    var br = visibleBranch(s);
+    if (!br) return true;   /* no branches at all, or none that apply here */
+    return answered(br);
   }
   function refresh() {
     steps.forEach(function (s) {
@@ -865,15 +950,20 @@ function cookieGet(name) {
       e.preventDefault();
       var cur = next.closest('.step');
       if (!stepComplete(cur)) {
-        setStatus(Number(cur.dataset.step) === 3
-          ? (product() === 'UCAT Course' ? 'Pick which classes you want.'
-                                         : 'Pick at least one subject.')
-          : 'That section still needs an answer.', 'err');
+        var br = visibleBranch(cur);
+        var msg = 'That section still needs an answer.';
+        if (br) {
+          msg = br.querySelector('[name=sace_year]') ? 'Choose the year level.'
+              : product() === 'UCAT Course' ? 'Pick which classes you want.'
+              : 'Pick at least one subject.';
+        }
+        setStatus(msg, 'err');
         return;
       }
       setStatus('', '');
-      openStep(Number(next.dataset.next));
-      revealStep(Number(next.dataset.next));
+      /* data-next still carries a number for the older pages; the step after
+         this one is worked out from the page rather than read from it. */
+      goTo(nextStep(cur));
     }
   });
 
@@ -882,14 +972,18 @@ function cookieGet(name) {
       applyFreeOption();
       applyBranches();
       refresh();
-      openStep(2);
-      revealStep(2);
+      goTo(nextStep(stepOf(e.target)));
       return;
     }
     if (e.target.name === 'enquiry_type') {
       refresh();
-      openStep(3);
-      revealStep(3);
+      goTo(nextStep(stepOf(e.target)));
+      return;
+    }
+    if (e.target.name === 'sace_year') {
+      syncYear(e.target.value);
+      refresh();
+      goTo(nextStep(stepOf(e.target)));
       return;
     }
     if (e.target.name === 'completed_by') {
@@ -901,8 +995,11 @@ function cookieGet(name) {
     }
     if (e.target.name === 'classes') {
       refresh();
-      openStep(4);
-      revealStep(4);
+      /* On the UCAT pages picking a class finishes the step, so it moves on.
+         On the SACE pages the same step still wants the subjects, so it does
+         not: the step says when it is done, rather than this line assuming. */
+      var cur = stepOf(e.target);
+      if (stepComplete(cur)) goTo(nextStep(cur));
       return;
     }
     refresh();
@@ -916,7 +1013,7 @@ function cookieGet(name) {
     if (bad) {
       openStep(Number(bad.dataset.step));
       revealStep(Number(bad.dataset.step));
-      setStatus(Number(bad.dataset.step) === 4
+      setStatus(bad.querySelector('[name=completed_by]')
         ? 'Say who is filling this in, add that person\'s name and email and choose a year level.'
         : 'One section still needs an answer. It is open above.', 'err');
       return;
@@ -940,7 +1037,14 @@ function cookieGet(name) {
                      .map(function (x) { return x.value; });
     var classes = enq.querySelector('[name=classes]:checked');
     var p = product();
-    var detail = classes ? classes.value : subjects.join(', ');
+    /* This used to be the class choice or the subjects, never both, because
+       only UCAT had a class choice and only SACE had subjects. SACE now has
+       a plan as well, and written the old way the plan would have replaced
+       the subject list and the subjects would never have reached the sheet. */
+    var bits = [];
+    if (classes) bits.push(classes.value);
+    if (subjects.length) bits.push(subjects.join(', '));
+    var detail = bits.join(' \u00b7 ');
     /* get() reads the first element with that name, and for a radio group that
        is the first button whether or not it is the chosen one, so this line used
        to label every enquiry 'Sign up'. Read the checked button. */
@@ -1009,6 +1113,19 @@ function cookieGet(name) {
      and the form should open on step 2 */
   applyFreeOption();
   var hadPreset = applyBranches();
+
+  /* Each subject page is the landing page for that subject's ads, so somebody
+     reading the Chemistry page and scrolling to the form has already told us
+     what they want. Ticking it saves them saying it twice, and it is still a
+     checkbox they can clear. */
+  (function () {
+    var want = enq.dataset.presetSubject;
+    if (!want) return;
+    var box = enq.querySelector('.branch[data-for="SACE Course"] '
+                              + '[name=subject_pick][value="' + want + '"]');
+    if (box) box.checked = true;
+  })();
+
   refresh();
   openStep(enq.dataset.preset && hadPreset ? 2 : 1);
 })();
@@ -1018,7 +1135,13 @@ function cookieGet(name) {
    The timetable: one set of times, shown in whichever state you are in.
    See build_ttjs.py for why there is no table of offsets anywhere below. */
 (function () {
-  var blocks = document.querySelectorAll('[data-timetable]');
+  /* Two kinds of block. data-timetable converts to the visitor's state and
+     carries a picker to say so. data-tt-fixed is quoted in Adelaide time and
+     stays there, which is what the SACE pages want: SACE is the South
+     Australian certificate. Both are listed here because the year-level
+     filter below belongs to both; the conversion further down happens only
+     where there is a picker to announce it. */
+  var blocks = document.querySelectorAll('[data-timetable], [data-tt-fixed]');
   if (!blocks.length) return;
 
   var HOME = 'Australia/Adelaide';
@@ -1189,7 +1312,10 @@ function cookieGet(name) {
        choice the page cannot honour. The filter below still works. */
     if (!CAN) {
       var zone = root.querySelector('.tt-zone');
-      if (zone) zone.remove();
+      /* only when it is actually offering a choice: on a fixed block the same
+         element is the line that says the times are Adelaide time, which is
+         more true in this branch, not less */
+      if (zone && zone.querySelector('select')) zone.remove();
       sel = null;
     }
 
@@ -1239,4 +1365,168 @@ function cookieGet(name) {
       });
     });
   });
+})();
+
+/* ===================== V66  the running price beside the form ===========
+
+   Four things decide what a SACE week costs: the year level, the plan, how
+   many subjects, and the bundle step that number falls into. A parent can
+   work that out from the table further up the page, but not while they are
+   filling in a form, so the form works it out in front of them.
+
+   Nothing here knows any prices. They come out of a JSON block the page
+   carries, which the build writes from sace2027.json, the same file the
+   pricing table and the PDF are built from. A price that appears in two
+   places eventually disagrees with itself; this one exists once.
+
+   The page may not have the box at all, which is every page except the
+   SACE ones. Then this does nothing. */
+(function () {
+  var box = document.querySelector('[data-pricebox]');
+  var enq = document.getElementById('enquiryForm');
+  var data = document.querySelector('[data-sace-prices]');
+  if (!box || !enq || !data) return;
+
+  var P;
+  try { P = JSON.parse(data.textContent); } catch (e) { return; }
+  if (!P || !P.full || !P.lecture) return;
+
+  var amtFull = box.querySelector('[data-pb-amt-full]');
+  var subFull = box.querySelector('[data-pb-sub-full]');
+  var amtLec = box.querySelector('[data-pb-amt-lecture]');
+  var subLec = box.querySelector('[data-pb-sub-lecture]');
+  /* The bar on a phone is a sixth of the screen before it says anything, so
+     it gets the short version of the line and the desktop column gets the
+     whole one. Both are written; CSS decides which is on screen. */
+  var noteLong = box.querySelector('[data-pb-long]');
+  var noteShort = box.querySelector('[data-pb-short]');
+  function say(long, short) {
+    if (noteLong) noteLong.innerHTML = long;
+    if (noteShort) noteShort.innerHTML = short === undefined ? long : short;
+  }
+  var optFull = box.querySelector('[data-pb-opt="Full plan"]');
+  var optLec = box.querySelector('[data-pb-opt="Lecture plan"]');
+
+  function money(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* The year is asked twice, up front and again in the details. Either may be
+     the one that was answered, and the later one wins because it is the one
+     the person can see when they submit. */
+  function year() {
+    var sel = enq.querySelector('select[name=year_level]');
+    var v = sel && sel.value;
+    if (!v) {
+      var r = enq.querySelector('[name=sace_year]:checked');
+      v = r && r.value;
+    }
+    if (!v) return null;
+    if (v.indexOf('11') > -1) return '11';
+    if (v.indexOf('12') > -1) return '12';
+    return 'other';
+  }
+
+  function subjects() {
+    /* There are two SACE branches on the page now, the year level and the
+       subjects, and the year one comes first. Asking for "the SACE branch"
+       returned that one, which holds no subjects, so the count was always
+       zero and the price never moved. Count across whichever are showing. */
+    return enq.querySelectorAll(
+      '.branch[data-for="SACE Course"]:not([hidden]) [name=subject_pick]:checked').length;
+  }
+
+  /* the bundle step a subject count falls into: 1, 2, 3, or 4 and above */
+  function eachFull(n, yr) {
+    var step = P.bundles[0];
+    for (var i = 0; i < P.bundles.length; i++) {
+      if (n >= P.bundles[i].n) step = P.bundles[i];
+    }
+    return step.each[yr];
+  }
+
+  function product() {
+    var p = enq.querySelector('[name=product]:checked');
+    return p ? p.value : '';
+  }
+
+  function draw() {
+    var onSace = product() === 'SACE Course';
+    box.hidden = !onSace;
+    document.body.classList.toggle('has-pricebar', onSace && box.classList.contains('is-up'));
+    if (!onSace) return;
+
+    var yr = year();
+    var n = subjects();
+    var chosen = enq.querySelector('[name=classes]:checked');
+    optFull.classList.toggle('is-on', !!chosen && chosen.value === 'Full plan');
+    optLec.classList.toggle('is-on', !!chosen && chosen.value === 'Lecture plan');
+
+    if (yr === 'other') {
+      amtFull.textContent = '—';
+      amtLec.textContent = '—';
+      subFull.textContent = 'Year 11 and 12 only';
+      subLec.textContent = 'Year 11 and 12 only';
+      say('The group classes are SACE Stage 1 and Stage 2. Tell us anyway and we '
+        + 'will talk about one on one.', 'Group classes are Year 11 and 12. Ask us '
+        + 'about one on one.');
+      return;
+    }
+
+    if (!yr) {
+      amtFull.textContent = money(P.full['11']) + '–' + money(P.full['12']);
+      amtLec.textContent = money(P.lecture['11']) + '–' + money(P.lecture['12']);
+      subFull.textContent = 'per subject, per week';
+      subLec.textContent = 'per subject, per week';
+      say('Choose a year level and this becomes your price.', 'Choose a year level.');
+      return;
+    }
+
+    var each = eachFull(n || 1, yr);
+    var flat = P.lecture[yr];
+
+    if (!n) {
+      amtFull.textContent = money(P.full[yr]);
+      amtLec.textContent = money(flat);
+      subFull.textContent = 'Year ' + yr + ', per subject, per week';
+      subLec.textContent = 'Year ' + yr + ', per subject, per week';
+      say('Tick your subjects. More than one brings the lecture and workshop '
+        + 'price down.', 'Tick your subjects; more than one costs less each.');
+      return;
+    }
+
+    var totalFull = each * n;
+    var totalLec = flat * n;
+    var word = n === 1 ? '1 subject' : n + ' subjects';
+    amtFull.textContent = money(totalFull);
+    amtLec.textContent = money(totalLec);
+    subFull.textContent = word + ' · ' + money(each) + ' each, a week';
+    subLec.textContent = word + ' · ' + money(flat) + ' each, a week';
+
+    /* Terms 1 to 3 are the paid weeks; Term 4 is the one given back. Every
+       full-year figure on the page is this same multiplication. */
+    var yearFull = money(totalFull * P.weeks);
+    var saved = P.full[yr] * n - totalFull;
+    say((saved > 0 ? '<b>' + money(saved) + ' a week less</b> than one subject at a '
+          + 'time. ' : '')
+        + 'Lecture and workshop for the year is <b>' + yearFull + '</b>, with Term 4 '
+        + 'free if you enrol by ' + (P.deadline || 'the cut-off') + '.',
+        '<b>' + yearFull + '</b> for the year, Term 4 free.');
+  }
+
+  enq.addEventListener('change', draw);
+  enq.addEventListener('input', draw);
+
+  /* On a phone the box is pinned to the bottom of the screen, and it should be
+     there while the form is, not over the rest of the page. */
+  if (window.IntersectionObserver) {
+    var section = enq.closest('section') || enq;
+    new IntersectionObserver(function (es) {
+      var seen = es[0] && es[0].isIntersecting;
+      box.classList.toggle('is-up', !!seen);
+      document.body.classList.toggle('has-pricebar', !!seen && product() === 'SACE Course');
+    }, { rootMargin: '0px 0px -10% 0px' }).observe(section);
+  } else {
+    box.classList.add('is-up');
+  }
+
+  draw();
 })();
