@@ -1955,3 +1955,11 @@ html:not(.js) .tt-filters { display: none; }
 .subj-tz { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); }
 .subj-tz span { font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
   letter-spacing: .02em; }
+
+/* V70: "Book a free trial class" used to jump to the sign-up section, and on a
+   phone the section opens with a heading, a paragraph and three bullets, so
+   the thing you pressed the button to reach was still below the fold. The
+   buttons now aim at the form, and this keeps the sticky header off its first
+   question when they land. */
+#enquiryForm { scroll-margin-top: 84px; }
+@media (max-width: 1080px) { #enquiryForm { scroll-margin-top: 76px; } }
