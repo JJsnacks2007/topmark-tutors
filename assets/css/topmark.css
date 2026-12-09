@@ -476,7 +476,7 @@ img[src*="res-topmark"] { object-position: 50% 0%; }
                   vertical-align: 2px; letter-spacing: 0; margin-left: 4px; }
 .price p { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; flex: 1; }
 .price .btn { margin-top: 20px; width: 100%; }
-.price .ribbon, .pick .ribbon {
+.price .ribbon, .pick .ribbon, .plan .ribbon {
   position: absolute; top: -11px; left: 28px; background: var(--gold); color: var(--navy-900);
   font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   padding: 4px 11px; border-radius: 6px;
@@ -500,6 +500,9 @@ img[src*="res-topmark"] { object-position: 50% 0%; }
 }
 .faq details[open] summary::after { transform: rotate(-135deg); top: 28px; }
 .faq details p { margin: 0 0 20px; color: var(--ink-soft); font-size: 16px; max-width: 70ch; }
+/* V68: a bare URL in an answer is one long unbreakable word, and at 320px it
+   takes the whole page sideways with it */
+.faq details p a { overflow-wrap: anywhere; }
 
 /* ----------------------------------------------------------------- closer */
 .closer { text-align: center; }
@@ -1660,3 +1663,295 @@ html:not(.js) .tt-filters { display: none; }
   .legal h2 { font-size: 21px; margin-top: 34px; }
   .legal p, .legal li { font-size: 16px; }
 }
+
+/* ------------------------------------------------------------------ V68
+   The 2027 SACE pages: plans, bundles, the full-year offer, the proof
+   strip and the seven subject pages.
+
+   Two plans and a four-step bundle ladder is more numbers than this site
+   has had to show anywhere before, and a grid of 20 figures is how you
+   lose a parent. So the rules here are about reading order rather than
+   decoration: one number is the big one on each card, the ladder is a
+   table on a desktop and a stack of labelled rows on a phone (never a
+   table scrolled sideways), and the saving is the only coloured thing in
+   the row so the eye finds it without being told.
+
+   .draft-note is the one piece meant to be deleted. It carries what is
+   still unconfirmed, visibly, so an unfinished page cannot be published
+   by accident and look finished. */
+
+.draft-note {
+  background: #FFF8E6;
+  border: 1px solid var(--gold);
+  border-left: 5px solid var(--gold);
+  border-radius: var(--r-card);
+  padding: 20px 22px;
+  margin: 18px 0 0;
+}
+.draft-note b { display: block; font-size: 15px; color: var(--navy); letter-spacing: -.01em; }
+.draft-note ul { margin: 10px 0 0; padding-left: 20px; }
+.draft-note li { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); margin-bottom: 5px; }
+
+/* ---------------------------------------------- the Head Start Week card */
+.hs-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.hs-card {
+  background: var(--navy); color: #fff; border-radius: var(--r-page);
+  padding: 32px 30px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.hs-card::after {
+  content: ''; position: absolute; right: -60px; top: -60px; width: 190px; height: 190px;
+  border-radius: 50%; background: rgba(237,164,33,.16);
+}
+.hs-k { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gold); }
+.hs-d { font-size: clamp(27px, 4.4vw, 50px); font-weight: 800; letter-spacing: -.035em;
+  line-height: 1.02; margin: 12px 0 0; }
+.hs-d small { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em;
+  color: rgba(255,255,255,.76); margin-top: 10px; line-height: 1.45; }
+.hs-list { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,.18); }
+.hs-list li { display: flex; gap: 12px; padding: 13px 0 0; margin-top: 13px;
+  border-top: 1px solid rgba(255,255,255,.12); font-size: 14.5px; line-height: 1.45;
+  color: rgba(255,255,255,.82); }
+.hs-list li:first-child { border-top: 0; margin-top: 0; }
+.hs-list b { color: #fff; font-weight: 700; white-space: nowrap; }
+
+/* ------------------------------------------------------- the proof strip */
+.pstrip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--r-card);
+  overflow: hidden; margin-top: 34px; }
+.pstrip > div { background: var(--page); padding: 26px 24px; }
+.pstrip b { display: block; font-size: clamp(24px, 2.6vw, 31px); font-weight: 800;
+  letter-spacing: -.03em; color: var(--navy); line-height: 1.04; }
+.pstrip span { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 9px;
+  line-height: 1.45; }
+.tutor-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.tutor-chip {
+  display: inline-flex; align-items: center; gap: 9px; background: var(--page);
+  border: 1px solid var(--line); border-radius: 999px; padding: 7px 15px 7px 7px;
+  font-size: 14px; color: var(--ink); font-weight: 600;
+}
+.tutor-chip img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; }
+.tutor-chip i { font-style: normal; color: var(--gold-text); font-weight: 800; }
+
+/* ------------------------------------------------------------ the plans */
+.plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 38px; }
+.plan {
+  background: var(--page); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: 30px; display: flex; flex-direction: column; position: relative;
+}
+.plan.is-feature { background: var(--navy); color: #fff; border-color: var(--navy); }
+.plan.is-feature .plan-b, .plan.is-feature .prod-list li { color: rgba(255,255,255,.78); }
+.plan .tag { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ink-soft); }
+.plan.is-feature .tag { color: var(--gold); }
+.plan-b { font-size: 15px; line-height: 1.5; color: var(--ink-soft); margin: 12px 0 0; }
+.plan-prices { display: flex; gap: 10px; margin: 22px 0 0; }
+.plan-prices > div { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px; }
+.plan.is-feature .plan-prices > div { border-color: rgba(255,255,255,.22); }
+.plan-prices b { display: block; font-size: 33px; font-weight: 800; letter-spacing: -.035em;
+  color: var(--navy); line-height: 1; }
+.plan.is-feature .plan-prices b { color: var(--gold); }
+.plan-prices small { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+.plan.is-feature .plan-prices small { color: rgba(255,255,255,.7); }
+.plan .prod-list { margin-top: 20px; flex: 1; }
+.plan .btn { margin-top: 22px; width: 100%; }
+.plan-note { font-size: 15px; color: var(--ink-soft); margin: 22px 0 0; }
+
+/* --------------------------------------------- the bundle ladder, a table */
+.btab { width: 100%; border-collapse: collapse; margin-top: 34px; font-size: 15.5px; }
+.btab caption { text-align: left; font-size: 14px; color: var(--ink-soft); padding-bottom: 12px; }
+.btab th, .btab td { padding: 15px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.btab thead th {
+  font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-soft); border-bottom: 2px solid var(--line); white-space: nowrap;
+}
+.btab tbody th { font-weight: 700; color: var(--navy); }
+.btab tbody th small { display: block; font-weight: 600; font-size: 13px; color: var(--ink-soft);
+  margin-top: 4px; }
+.btab td b { font-weight: 700; color: var(--ink); }
+.btab td small { color: var(--ink-soft); font-size: 13.5px; }
+.btab .save { color: var(--ok); font-weight: 700; white-space: nowrap; }
+.btab tr.is-feature { background: var(--gold-100); }
+.btab tr.is-feature th { color: var(--navy); }
+.btab .flag { display: block; font-size: 11px; font-weight: 800; letter-spacing: .07em;
+  text-transform: uppercase; color: var(--gold-text); margin-top: 6px; }
+
+/* ------------------------------------------------- the full-year offer */
+.yroffer {
+  background: var(--navy); color: #fff; border-radius: var(--r-page);
+  padding: 40px; margin-top: 38px;
+}
+.yroffer-grid { display: grid; grid-template-columns: 1fr 1.02fr; gap: 44px; align-items: start; }
+/* The year-total table takes its min-content width from its widest cell, and a
+   grid column will happily grow past the viewport to accommodate it. */
+.yroffer-grid > * { min-width: 0; }
+.yroffer h3 { font-size: clamp(25px, 3vw, 34px); line-height: 1.08; letter-spacing: -.025em; margin: 14px 0 0; }
+.yroffer p { font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.78); margin: 14px 0 0; }
+.yroffer .by { display: inline-block; margin-top: 20px; background: var(--gold); color: var(--navy-900);
+  font-weight: 800; font-size: 14px; border-radius: 999px; padding: 8px 16px; }
+.fy { width: 100%; border-collapse: collapse; font-size: 15px; }
+.fy th, .fy td { padding: 12px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.14); }
+.fy thead th { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--gold); }
+.fy tbody th { font-weight: 600; color: rgba(255,255,255,.82); }
+.fy td { font-weight: 700; color: #fff; }
+.fy tfoot td, .fy tfoot th { border-bottom: 0; font-size: 13.5px; font-weight: 600;
+  color: rgba(255,255,255,.6); }
+
+/* ------------------------------------------------- the subject cards */
+.subjs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 38px; }
+.subj {
+  display: flex; flex-direction: column; background: var(--page);
+  border: 1px solid var(--line); border-radius: var(--r-card); padding: 26px;
+  text-decoration: none; color: inherit; transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.subj:hover { border-color: var(--navy); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.subj h3 { font-size: 20px; letter-spacing: -.02em; color: var(--navy); margin: 0; }
+.subj p { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); margin: 10px 0 0; flex: 1; }
+.subj-when { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.subj-when div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px;
+  padding: 5px 0; }
+.subj-when b { color: var(--navy); font-weight: 700; }
+.subj-when span { color: var(--ink-soft); text-align: right; }
+.subj-go { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--navy); }
+.subj:hover .subj-go { color: var(--gold-text); }
+
+/* ------------------------------------------- one subject's own class times */
+.when {
+  background: var(--page); border: 1px solid var(--line); border-radius: var(--r-card);
+  padding: 28px; margin-top: 30px;
+}
+.when h3 { font-size: 17px; color: var(--navy); margin: 0 0 4px; letter-spacing: -.015em; }
+.when-rows { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+.when-col { border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.when-col .yr { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gold-text); }
+.when-col ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.when-col li { font-size: 16px; font-weight: 700; color: var(--navy); padding: 9px 0;
+  border-top: 1px solid var(--line); }
+.when-col li:first-child { border-top: 0; }
+.when-col .who { font-size: 14px; color: var(--ink-soft); margin: 14px 0 0; font-weight: 600; }
+
+@media (max-width: 1080px) {
+  .hs-grid, .yroffer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .subjs { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .pstrip { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .subjs, .when-rows { grid-template-columns: 1fr; }
+  .yroffer { padding: 28px 22px; }
+  .plan, .when { padding: 24px 20px; }
+  .hs-card { padding: 26px 22px; }
+  .hs-list b { white-space: normal; }
+  .plan-prices { flex-direction: column; }
+
+  /* The ladder stops being a table. Each row becomes a small card and every
+     figure carries the column name it lost, from data-l. A table that has to
+     be scrolled sideways on a phone is a table nobody reads. */
+  .btab, .btab tbody, .btab tr, .btab th, .btab td { display: block; width: auto; }
+  .btab thead { display: none; }
+  .btab tr { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+    margin-bottom: 12px; }
+  .btab th, .btab td { border-bottom: 0; padding: 4px 0; }
+  .btab tbody th { font-size: 17px; }
+  .btab td::before { content: attr(data-l) ': '; color: var(--ink-soft); font-weight: 600;
+    font-size: 14px; }
+  /* and the nowrap that keeps "$10,360" together on a desktop is exactly what
+     pushes the table past a phone, so it comes off here */
+  .fy th, .fy td { padding: 10px 8px; font-size: 14px; }
+}
+
+/* ------------------------------------------------------------------ V69
+   The running price beside the sign-up form.
+
+   Two plans, two year levels and a discount that moves with the number of
+   subjects is four variables, and a parent working that out from a table
+   while filling in a form is a parent who closes the tab. So the form says
+   the number back to them as they go.
+
+   It shows both plans the whole time rather than only the chosen one. The
+   lecture plan is cheaper per week and the full plan is the one most people
+   want; showing one without the other is a quote rather than a choice.
+
+   Two placements, one element. On a desktop it sits beside the form and
+   sticks as the form scrolls past it. Below 1080px the form is full width
+   and there is no beside, so the same box fixes itself to the bottom of the
+   screen, where a phone keyboard pushes nothing and the price stays in
+   view while the subjects are being ticked. It only appears while the form
+   is on screen: a bar pinned over every section of a long page is an advert,
+   not a help. */
+
+.signup-side { align-self: start; }
+@media (min-width: 1081px) {
+  .signup-side { position: sticky; top: 92px; }
+}
+
+.pricebox {
+  margin-top: 30px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--r-card);
+  padding: 20px 22px;
+}
+.pb-k { margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--gold); }
+.pb-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.pb-opt {
+  border: 1.5px solid rgba(255,255,255,.18); border-radius: 12px; padding: 14px 15px;
+  transition: border-color .15s, background .15s;
+}
+.pb-opt.is-on { border-color: var(--gold); background: rgba(237,164,33,.12); }
+.pb-name { display: block; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.72);
+  line-height: 1.3; }
+.pb-amt { display: block; font-size: 27px; font-weight: 800; letter-spacing: -.035em;
+  color: #fff; margin-top: 7px; line-height: 1; font-variant-numeric: tabular-nums; }
+.pb-opt.is-on .pb-amt { color: var(--gold); }
+.pb-sub { display: block; font-size: 12.5px; color: rgba(255,255,255,.62); margin-top: 7px;
+  line-height: 1.35; }
+.pb-note { margin: 13px 0 0; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.66); }
+.pb-note b { color: #fff; font-weight: 650; }
+
+/* the same box, pinned, once there is no column to put it in */
+@media (max-width: 1080px) {
+  .pricebox {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    margin: 0; border-radius: 14px 14px 0 0;
+    background: var(--navy-900);
+    border: 0; border-top: 2px solid var(--gold);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -10px 30px rgba(11,21,38,.3);
+    transform: translateY(110%); transition: transform .22s ease;
+  }
+  .pricebox.is-up { transform: translateY(0); }
+  .pb-k { display: none; }
+  .pb-opts { margin-top: 0; gap: 8px; }
+  .pb-opt { padding: 9px 11px; border-radius: 10px; }
+  .pb-amt { font-size: 21px; margin-top: 4px; }
+  .pb-name { font-size: 11.5px; }
+  .pb-sub { font-size: 11.5px; margin-top: 4px; }
+  .pb-note { margin-top: 8px; font-size: 12px; }
+  /* so the last thing in the form is not sitting under the bar */
+  body.has-pricebar { padding-bottom: 128px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pricebox { transition: none; }
+}
+
+/* V69: the note comes in two lengths, one per placement */
+[data-pb-short] { display: none; }
+@media (max-width: 1080px) {
+  [data-pb-long] { display: none; }
+  [data-pb-short] { display: inline; }
+}
+
+/* V69: which of a subject's two sessions this is, under the time */
+.when-col li small { display: block; font-size: 12.5px; font-weight: 600;
+  color: var(--gold-text); margin-top: 3px; letter-spacing: .02em; }
+
+/* V69: SACE times are Adelaide times and the card has to say so */
+.subj-tz { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); }
+.subj-tz span { font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
+  letter-spacing: .02em; }
