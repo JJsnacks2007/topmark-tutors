@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/css/topmark.css?v=41">
+<link rel="stylesheet" href="assets/css/topmark.css?v=42">
 </head>
 <body>
 
@@ -63,7 +63,8 @@
             <div class="nav-prods">
               <a class="nav-prod is-here" href="sace.html">
                 <span class="np-img">
-                  <img loading="lazy" decoding="async" src="assets/images/ali-alebadi.jpg" alt="">
+                  <img loading="lazy" decoding="async" src="assets/images/icons/sace.png"
+                       alt="The SACE logo">
                   <span class="np-tag">SACE</span>
                 </span>
                 <b>SACE Course</b>
@@ -77,7 +78,8 @@
               </a>
               <a class="nav-prod" href="ucat.html">
                 <span class="np-img">
-                  <img loading="lazy" decoding="async" src="assets/images/haseef.jpg" alt="">
+                  <img loading="lazy" decoding="async" src="assets/images/icons/ucat.png"
+                       alt="The UCAT logo">
                   <span class="np-tag">UCAT</span>
                 </span>
                 <b>UCAT Course</b>
@@ -91,7 +93,8 @@
               </a>
               <a class="nav-prod" href="private-tutoring.html">
                 <span class="np-img">
-                  <img loading="lazy" decoding="async" src="assets/images/ahmed-aly.jpg" alt="">
+                  <img loading="lazy" decoding="async" src="assets/images/icons/one-on-one.svg"
+                       alt="Two people either side of a speech bubble">
                   <span class="np-tag">1 on 1</span>
                 </span>
                 <b>Private Tutoring</b>
@@ -444,8 +447,8 @@
                 </label>
                 <label class="choice js-free-class" data-hide-for="Private Tutoring">
                   <input type="radio" name="enquiry_type" value="Free first class">
-                  <div class="big">Free first class</div>
-                  <div class="sub">Try one before deciding anything</div>
+                  <div class="big">Free first week</div>
+                  <div class="sub">Try a week before deciding anything</div>
                 </label>
                 <label class="choice">
                   <input type="radio" name="enquiry_type" value="More information">
@@ -454,7 +457,7 @@
                 </label>
               </div>
               <p class="form-note js-free-note">
-                The first class is free on the SACE and UCAT courses. Private
+                The first week is free on the SACE and UCAT courses. Private
                 lessons are paid from the first one, so that option is not offered
                 there.
               </p>
@@ -525,7 +528,7 @@
                       workshop the same week. This is where the score actually moves.</span>
                   </label>
                 </div>
-                <p class="form-note">Your first class is free whichever you pick. <a href="timetable.html" target="_blank" rel="noopener" style="padding:0;display:inline">See the 2027 timetable</a> to check the times.</p>
+                <p class="form-note">Your first week is free whichever you pick. <a href="timetable.html" target="_blank" rel="noopener" style="padding:0;display:inline">See the 2027 timetable</a> to check the times.</p>
               </div>
 
               <!-- 3b, SACE and Private Tutoring -->
@@ -609,43 +612,50 @@
                 </label>
               </div>
 
-              <p class="step-q">Who should we write back to?</p>
-              <p class="form-note" style="margin:-8px 0 18px">
-                Your own details are the ones we need. Fill in the other column
-                as well if you would like us to copy that person in.
-              </p>
-
-              <div class="who-cols">
-                <fieldset class="who-col" data-person="student">
-                  <legend>Student</legend>
+              <!-- One after the other, not side by side. Most of the people
+                   filling this in are parents, and two columns asking for a name
+                   and an email each read as a choice between them: fill in your
+                   own side and move on. The student's details are not optional
+                   any more, because the student is who the account belongs to. -->
+              <div class="who-cols who-stack">
+                <fieldset class="who-col" data-person="student" data-required="yes">
+                  <legend>The student <span class="req">*</span></legend>
+                  <p class="who-why">Their own name and email, even if you are the
+                    parent filling this in. Their sign-in goes to this address.</p>
                   <div class="field">
-                    <label for="stuName">Name</label>
+                    <label for="stuName">Student's name <span class="req">*</span></label>
                     <input type="text" id="stuName" name="student_name" autocomplete="name">
                   </div>
-                  <div class="field">
-                    <label for="stuEmail">Email</label>
-                    <input type="email" id="stuEmail" name="student_email" autocomplete="email">
-                  </div>
-                  <div class="field">
-                    <label for="stuPhone">Phone</label>
-                    <input type="tel" id="stuPhone" name="student_phone" autocomplete="tel"
-                           placeholder="0412 345 678">
+                  <div class="two-up">
+                    <div class="field">
+                      <label for="stuEmail">Student's email <span class="req">*</span></label>
+                      <input type="email" id="stuEmail" name="student_email" autocomplete="email">
+                    </div>
+                    <div class="field">
+                      <label for="stuPhone">Student's phone</label>
+                      <input type="tel" id="stuPhone" name="student_phone" autocomplete="tel"
+                             placeholder="0412 345 678">
+                    </div>
                   </div>
                 </fieldset>
                 <fieldset class="who-col" data-person="parent">
-                  <legend>Parent or guardian</legend>
+                  <legend>Parent or guardian <span class="req js-parent-req" hidden>*</span></legend>
+                  <p class="who-why">Where the class invites and the invoices go.
+                    <span class="js-parent-why"></span></p>
                   <div class="field">
-                    <label for="parName">Name</label>
+                    <label for="parName">Parent's name</label>
                     <input type="text" id="parName" name="parent_name" autocomplete="name">
                   </div>
-                  <div class="field">
-                    <label for="parEmail">Email</label>
-                    <input type="email" id="parEmail" name="parent_email" autocomplete="email">
-                  </div>
-                  <div class="field">
-                    <label for="parPhone">Phone</label>
-                    <input type="tel" id="parPhone" name="parent_phone" autocomplete="tel"
-                           placeholder="0412 345 678">
+                  <div class="two-up">
+                    <div class="field">
+                      <label for="parEmail">Parent's email</label>
+                      <input type="email" id="parEmail" name="parent_email" autocomplete="email">
+                    </div>
+                    <div class="field">
+                      <label for="parPhone">Parent's phone</label>
+                      <input type="tel" id="parPhone" name="parent_phone" autocomplete="tel"
+                             placeholder="0412 345 678">
+                    </div>
                   </div>
                 </fieldset>
               </div>
@@ -888,6 +898,6 @@
   </div>
 </footer>
 
-<script src="assets/js/app.js?v=41"></script>
+<script src="assets/js/app.js?v=42"></script>
 </body>
 </html>
