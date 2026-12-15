@@ -708,9 +708,9 @@ function cookieGet(name) {
                but not choose is worse than one that was never offered.
        step 3  UCAT branches to the class columns, SACE and Private Tutoring
                branch to the subject list.
-       step 4  either the student column or the parent column has to be
-               filled. Both is fine. `required` on all six inputs would demand
-               all six, so the rule lives here instead.
+       step 4  the student column has to be filled, whoever is typing. The
+               parent column is optional. `required` on all six inputs would
+               demand all six, so the rule lives here instead.
   */
   var enq = document.getElementById('enquiryForm');
   if (!enq) return;
@@ -905,18 +905,15 @@ function cookieGet(name) {
       + (f === 'Student' ? 'student' : 'parent') + '"]');
   }
 
-  /* The student's name and email are always needed, whoever is typing. Most of
-     the people filling this in are parents, and under the old rule a parent
-     could complete the form without the student appearing anywhere, which left
-     us with an account to make and nobody to make it for. The parent's details
-     are needed too when the parent is the one filling it in, because that is
-     the person we would be writing back to. */
+  /* The student's name and email are the only ones the form insists on,
+     whoever is typing. The student is the person the enquiry is about and the
+     address their sign-in goes to, so without it there is an account to make
+     and nobody to make it for. The parent's details are wanted but never
+     demanded: asking a parent for their own details before they can send
+     anything loses more enquiries than the missing address costs us, and we
+     can ask for it in the reply. */
   function requiredCols() {
-    var need = [enq.querySelector('.who-col[data-person="student"]')];
-    if (filler() === 'Parent or guardian') {
-      need.push(enq.querySelector('.who-col[data-person="parent"]'));
-    }
-    return need.filter(Boolean);
+    return [enq.querySelector('.who-col[data-person="student"]')].filter(Boolean);
   }
   function personFilled(col) {
     var n = col.querySelector('[name$=_name]');
@@ -976,15 +973,15 @@ function cookieGet(name) {
       c.classList.toggle('is-other', !!yours && c !== yours);
       c.classList.toggle('is-needed', need.indexOf(c) > -1);
     });
-    /* the parent block says whether it is wanted, rather than leaving someone
-       to work it out from an asterisk that is there or not */
+    /* The parent block is never required, so its asterisk never shows. It
+       still says where it stands, because a block with no mark at all reads
+       as one somebody forgot to label. */
     var star = enq.querySelector('.js-parent-req');
     var why = enq.querySelector('.js-parent-why');
-    var parentNeeded = filler() === 'Parent or guardian';
-    if (star) star.hidden = !parentNeeded;
+    if (star) star.hidden = true;
     if (why) {
-      why.textContent = !filler() ? ''
-        : parentNeeded ? 'You are filling this in, so we need yours.'
+      why.textContent = filler() === 'Parent or guardian'
+        ? 'Optional, even though you are the one filling this in.'
         : 'Optional, but most families add one.';
     }
   }
@@ -1066,8 +1063,7 @@ function cookieGet(name) {
       openStep(Number(bad.dataset.step));
       revealStep(Number(bad.dataset.step));
       setStatus(bad.querySelector('[name=completed_by]')
-        ? 'We need the student\'s name and email, a year level, and your own '
-          + 'details if you are the parent.'
+        ? 'We need the student\'s name and email, and a year level.'
         : 'One section still needs an answer. It is open above.', 'err');
       return;
     }
@@ -1082,12 +1078,19 @@ function cookieGet(name) {
        on the floor: a parent could type their child's name and address into
        the form and nothing but the parent would reach us. */
     var get = function (n) { var el = enq.querySelector('[name=' + n + ']'); return el ? el.value.trim() : ''; };
-    /* asked outright in step 4. The old guess, kept only in case the form is
-       ever submitted without the question answered, read the student column and
-       called whoever was in it the enquirer, which was wrong whenever a parent
-       filled in their child's name. */
-    var who = filler() ? (filler() === 'Student' ? 'student' : 'parent')
-            : (get('student_name') && get('student_email') ? 'student' : 'parent');
+    /* Who they said they were, asked outright in step 4. */
+    var said = filler() === 'Student' ? 'student'
+             : filler() === 'Parent or guardian' ? 'parent' : '';
+    var has = function (p) { return !!(get(p + '_name') && get(p + '_email')); };
+    /* Which column the sheet's single Name and Email come from. Normally the
+       person filling it in, but their column is not always filled: the parent
+       details are optional, so a parent can send this having typed nothing but
+       their child's. Taking them at their word there would write two blanks
+       into the sheet and head the notification with no name at all. */
+    var who = said && has(said) ? said : has('student') ? 'student' : 'parent';
+    /* Role still says who they told us they were, not whose address we ended
+       up using, because that is the question they answered. */
+    var role = said || who;
     var subjects = [].slice.call(enq.querySelectorAll('[name=subject_pick]:checked'))
                      .map(function (x) { return x.value; });
     var classes = enq.querySelector('[name=classes]:checked');
@@ -1130,7 +1133,7 @@ function cookieGet(name) {
         userAgent: navigator.userAgent || '',
         action: 'signup',
         source: 'Enquiry form',
-        role: who === 'student' ? 'Student' : 'Parent',
+        role: role === 'student' ? 'Student' : 'Parent',
         name: get(who + '_name'),
         email: get(who + '_email'),
         phone: get(who + '_phone') || get((who === 'student' ? 'parent' : 'student') + '_phone'),
