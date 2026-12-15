@@ -65,35 +65,43 @@
   "subjects": [
     {
       "slug": "maths-methods",
-      "name": "Maths Methods"
+      "name": "Maths Methods",
+      "timetable_name": "Mathematical Methods"
     },
     {
       "slug": "specialist-maths",
-      "name": "Specialist Maths"
+      "name": "Specialist Maths",
+      "timetable_name": "Specialist Mathematics"
     },
     {
       "slug": "general-maths",
-      "name": "General Maths"
+      "name": "General Maths",
+      "timetable_name": "General Mathematics"
     },
     {
       "slug": "chemistry",
-      "name": "Chemistry"
+      "name": "Chemistry",
+      "timetable_name": "Chemistry"
     },
     {
       "slug": "physics",
-      "name": "Physics"
+      "name": "Physics",
+      "timetable_name": "Physics"
     },
     {
       "slug": "biology",
-      "name": "Biology"
+      "name": "Biology",
+      "timetable_name": "Biology"
     },
     {
       "slug": "english",
-      "name": "English"
+      "name": "English",
+      "timetable_name": "English"
     }
   ],
   "unconfirmed": [
     "per-term prices",
     "the wording for leaving part way through the year"
-  ]
+  ],
+  "subjects_note": "`name` is what the cards and headings say. `timetable_name` is what SACE calls the subject, which is what timetable.json keys on. They differ for the three maths subjects and a renderer that assumes they are the same will quietly rename them."
 }
