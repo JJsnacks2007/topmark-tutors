@@ -414,6 +414,15 @@ function cookieGet(name) {
       ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax' +
       (location.protocol === 'https:' ? ';Secure' : '');
   }
+  /* Meta's click ID. The Pixel normally stores it in _fbc when someone lands
+     from an ad; if that cookie is missing but the address still carries
+     fbclid, build it the way Meta documents: fb.1.<ms>.<fbclid>. */
+  function metaFbc() {
+    var c = cookieGet('_fbc');
+    if (c) return c;
+    var m = /[?&]fbclid=([^&#]+)/.exec(location.search);
+    return m ? 'fb.1.' + Date.now() + '.' + decodeURIComponent(m[1]) : '';
+  }
   function newId() {
     var a = new Uint8Array(16);
     if (window.crypto && crypto.getRandomValues) { crypto.getRandomValues(a); }
@@ -1060,8 +1069,19 @@ function cookieGet(name) {
        box was ticked; only a Yes in the People tab means somebody agreed to
        marketing. */
     var mkBox = enq.querySelector('[name=marketing]');
+    /* One ID for this lead, made once, here. The script sends it to Meta's
+       Conversions API and the Pixel below sends the same one, so Meta counts
+       the lead once even when it arrives both ways, and still counts it when
+       an ad blocker stops the Pixel. A retry after an error makes a new one,
+       because a failed send never reached Meta. */
+    var leadId = 'lead-' + newId();
     try {
       var out = await askScript({
+        eventId: leadId,
+        eventSourceUrl: location.href,
+        fbp: cookieGet('_fbp'),
+        fbc: metaFbc(),
+        userAgent: navigator.userAgent || '',
         action: 'signup',
         source: 'Enquiry form',
         role: who === 'student' ? 'Student' : 'Parent',
@@ -1088,11 +1108,12 @@ function cookieGet(name) {
 
       /* Tell Meta a real sign-up happened (pixel 1854738782571324), so the ad
          campaigns optimise for people who actually enquire. Fires once, only
-         after the script has saved the enquiry. */
+         after the script has saved the enquiry, with the same ID the script
+         gave Meta's Conversions API. */
       try {
         if (window.fbq) {
           fbq('track', 'Lead', { content_name: p || 'Enquiry', content_category: etype || 'Sign up' },
-              { eventID: 'enq-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) });
+              { eventID: leadId });
         }
       } catch (px) {}
 
