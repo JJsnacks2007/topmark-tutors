@@ -904,6 +904,20 @@ function cookieGet(name) {
     return enq.querySelector('.who-col[data-person="'
       + (f === 'Student' ? 'student' : 'parent') + '"]');
   }
+
+  /* The student's name and email are always needed, whoever is typing. Most of
+     the people filling this in are parents, and under the old rule a parent
+     could complete the form without the student appearing anywhere, which left
+     us with an account to make and nobody to make it for. The parent's details
+     are needed too when the parent is the one filling it in, because that is
+     the person we would be writing back to. */
+  function requiredCols() {
+    var need = [enq.querySelector('.who-col[data-person="student"]')];
+    if (filler() === 'Parent or guardian') {
+      need.push(enq.querySelector('.who-col[data-person="parent"]'));
+    }
+    return need.filter(Boolean);
+  }
   function personFilled(col) {
     var n = col.querySelector('[name$=_name]');
     var e = col.querySelector('[name$=_email]');
@@ -915,10 +929,8 @@ function cookieGet(name) {
       return !!enq.querySelector('[name=enquiry_type]:checked');
     }
     if (s.querySelector('[name=completed_by]')) {
-      /* whoever said they are filling it in is the person whose details we
-         need. The other column stays optional. */
-      var mine = fillerCol();
-      var onePerson = !!mine && personFilled(mine);
+      var need = requiredCols();
+      var onePerson = !!filler() && need.length > 0 && need.every(personFilled);
       /* No box to tick any more: the notice that used to be a checkbox is a
          line under the button, and the only box left is the optional one. */
       var year = enq.querySelector('[name=year_level]');
@@ -928,10 +940,28 @@ function cookieGet(name) {
     if (!br) return true;   /* no branches at all, or none that apply here */
     return answered(br);
   }
+  /* The three fixed questions are always asked. The rest are branching steps,
+     and a branching step only applies once the product makes one of its
+     branches visible. */
+  function stepApplies(s) {
+    return !!(s.querySelector('[name=product]')
+           || s.querySelector('[name=enquiry_type]')
+           || s.querySelector('[name=completed_by]'))
+      || visibleBranch(s) !== null;
+  }
+
   function refresh() {
+    /* A step whose question does not apply counts as finished only once
+       everything before it is finished. Until a product is chosen every
+       branch on the page is hidden, and without this a form with nothing
+       filled in at all reported two of its five steps Done. That is what
+       the contact page looked like, because it is the one page that
+       presets no product. */
+    var sofar = true;
     steps.forEach(function (s) {
       var n = Number(s.dataset.step);
-      var done = stepComplete(s);
+      var done = stepApplies(s) ? stepComplete(s) : sofar;
+      sofar = sofar && done;
       s.setAttribute('data-done', done ? 'yes' : 'no');
       var state = s.querySelector('.step-state');
       if (state) state.textContent = done ? 'Done' : 'Pending';
@@ -939,11 +969,24 @@ function cookieGet(name) {
       if (r) r.classList.toggle('done', done);
     });
     var yours = fillerCol();
+    var need = requiredCols();
     [].forEach.call(enq.querySelectorAll('.who-col'), function (c) {
       c.classList.toggle('is-filled', personFilled(c));
       c.classList.toggle('is-yours', c === yours);
       c.classList.toggle('is-other', !!yours && c !== yours);
+      c.classList.toggle('is-needed', need.indexOf(c) > -1);
     });
+    /* the parent block says whether it is wanted, rather than leaving someone
+       to work it out from an asterisk that is there or not */
+    var star = enq.querySelector('.js-parent-req');
+    var why = enq.querySelector('.js-parent-why');
+    var parentNeeded = filler() === 'Parent or guardian';
+    if (star) star.hidden = !parentNeeded;
+    if (why) {
+      why.textContent = !filler() ? ''
+        : parentNeeded ? 'You are filling this in, so we need yours.'
+        : 'Optional, but most families add one.';
+    }
   }
 
   /* --------------------------------------------------------- interaction */
@@ -1023,7 +1066,8 @@ function cookieGet(name) {
       openStep(Number(bad.dataset.step));
       revealStep(Number(bad.dataset.step));
       setStatus(bad.querySelector('[name=completed_by]')
-        ? 'Say who is filling this in, add that person\'s name and email and choose a year level.'
+        ? 'We need the student\'s name and email, a year level, and your own '
+          + 'details if you are the parent.'
         : 'One section still needs an answer. It is open above.', 'err');
       return;
     }
@@ -1032,9 +1076,11 @@ function cookieGet(name) {
     if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
     setStatus('', '');
 
-    /* the sheet expects one name, one email and one phone. Prefer whichever
-       person was filled in, student first, and send both sets as well so
-       nothing typed is thrown away. */
+    /* the sheet expects one name, one email and one phone, and they belong to
+       whoever filled the form in. Both columns are sent as well, under their
+       own names, because the other one used to be collected and then dropped
+       on the floor: a parent could type their child's name and address into
+       the form and nothing but the parent would reach us. */
     var get = function (n) { var el = enq.querySelector('[name=' + n + ']'); return el ? el.value.trim() : ''; };
     /* asked outright in step 4. The old guess, kept only in case the form is
        ever submitted without the question answered, read the student column and
@@ -1088,6 +1134,14 @@ function cookieGet(name) {
         name: get(who + '_name'),
         email: get(who + '_email'),
         phone: get(who + '_phone') || get((who === 'student' ? 'parent' : 'student') + '_phone'),
+        /* both columns, whichever one is filling the form in, so the script
+           can set up an account for each person it has an address for. Blank
+           stays blank rather than becoming undefined and disappearing from
+           the request. */
+        studentName: get('student_name'),
+        studentEmail: get('student_email'),
+        parentName: get('parent_name'),
+        parentEmail: get('parent_email'),
         product: p,
         enquiryType: etype,
         detail: detail,
@@ -1132,6 +1186,17 @@ function cookieGet(name) {
 
   /* a page can preset the product, in which case step 1 is already answered
      and the form should open on step 2 */
+  /* The page already knows which product it is about, so tick it rather than
+     trusting the markup to carry a checked attribute. The UCAT and private
+     tutoring pages carried data-preset without one, so the preset did nothing
+     and both forms opened by asking a question the page had already answered. */
+  (function () {
+    var want = enq.dataset.preset;
+    if (!want || enq.querySelector('[name=product]:checked')) return;
+    var r = enq.querySelector('[name=product][value="' + want + '"]');
+    if (r) r.checked = true;
+  })();
+
   applyFreeOption();
   var hadPreset = applyBranches();
 
