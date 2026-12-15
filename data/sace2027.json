@@ -1,0 +1,99 @@
+{
+  "version": 2,
+  "rebuilt_from": "sace.html as published, after the build scripts were lost with an ephemeral container on 15 December 2026",
+  "currency": "AUD",
+  "plans": [
+    {
+      "key": "lecture",
+      "name": "Lecture plan",
+      "per_week": {
+        "Year 11": 45,
+        "Year 12": 49
+      }
+    },
+    {
+      "key": "full",
+      "name": "Full plan",
+      "per_week": {
+        "Year 11": 79,
+        "Year 12": 89
+      }
+    }
+  ],
+  "bundles": [
+    {
+      "subjects": 1,
+      "each_per_week": {
+        "Year 11": 79,
+        "Year 12": 89
+      }
+    },
+    {
+      "subjects": 2,
+      "each_per_week": {
+        "Year 11": 71,
+        "Year 12": 80
+      }
+    },
+    {
+      "subjects": 3,
+      "each_per_week": {
+        "Year 11": 67,
+        "Year 12": 75
+      }
+    },
+    {
+      "subjects": 4,
+      "each_per_week": {
+        "Year 11": 62,
+        "Year 12": 70
+      }
+    }
+  ],
+  "bundles_counted": "per family",
+  "weeks_paid_full_year": 37,
+  "dates": {
+    "head_start_from": "2027-01-18",
+    "head_start_to": "2027-01-23",
+    "paid_classes_from": "2027-01-25",
+    "full_year_offer_closes": "2027-02-07"
+  },
+  "full_year_offer": "Pay Terms 1 to 3 and Term 4 is free",
+  "booking": {
+    "url": "https://calendly.com/topmarktutors99/topmark-1-on-1"
+  },
+  "subjects": [
+    {
+      "slug": "maths-methods",
+      "name": "Maths Methods"
+    },
+    {
+      "slug": "specialist-maths",
+      "name": "Specialist Maths"
+    },
+    {
+      "slug": "general-maths",
+      "name": "General Maths"
+    },
+    {
+      "slug": "chemistry",
+      "name": "Chemistry"
+    },
+    {
+      "slug": "physics",
+      "name": "Physics"
+    },
+    {
+      "slug": "biology",
+      "name": "Biology"
+    },
+    {
+      "slug": "english",
+      "name": "English"
+    }
+  ],
+  "unconfirmed": [
+    "per-term prices",
+    "the wording for leaving part way through the year"
+  ]
+}

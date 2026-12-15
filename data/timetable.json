@@ -1,0 +1,357 @@
+{
+  "version": 13,
+  "rebuilt_from": "timetable.html as published, after the build scripts were lost with an ephemeral container on 15 December 2026",
+  "timezone": "Australia/Adelaide",
+  "starts": {
+    "SACE": "2027-01-18",
+    "UCAT": "running"
+  },
+  "head_start": {
+    "from": "2027-01-18",
+    "to": "2027-01-23",
+    "paid_from": "2027-01-25"
+  },
+  "classes": [
+    {
+      "course": "SACE",
+      "day": 1,
+      "day_name": "Mon",
+      "start": "17:00",
+      "end": "18:00",
+      "subject": "Biology",
+      "year": "Year 11",
+      "kind": "Lecture",
+      "tutor": "Haseef"
+    },
+    {
+      "course": "SACE",
+      "day": 1,
+      "day_name": "Mon",
+      "start": "17:00",
+      "end": "18:00",
+      "subject": "English",
+      "year": "Year 12",
+      "kind": "Lecture",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 1,
+      "day_name": "Mon",
+      "start": "18:00",
+      "end": "19:00",
+      "subject": "Biology",
+      "year": "Year 12",
+      "kind": "Lecture",
+      "tutor": "Haseef"
+    },
+    {
+      "course": "SACE",
+      "day": 1,
+      "day_name": "Mon",
+      "start": "18:00",
+      "end": "19:00",
+      "subject": "Mathematical Methods",
+      "year": "Year 11",
+      "kind": "Lecture",
+      "tutor": "Ali"
+    },
+    {
+      "course": "UCAT",
+      "day": 1,
+      "day_name": "Mon",
+      "start": "19:00",
+      "end": "20:00",
+      "subject": "UCAT Workshop, group 1",
+      "year": null,
+      "kind": null,
+      "tutor": "Haseef"
+    },
+    {
+      "course": "SACE",
+      "day": 1,
+      "day_name": "Mon",
+      "start": "19:15",
+      "end": "20:15",
+      "subject": "General Mathematics",
+      "year": "Year 12",
+      "kind": "Lecture",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 1,
+      "day_name": "Mon",
+      "start": "19:15",
+      "end": "20:15",
+      "subject": "Physics",
+      "year": "Year 11",
+      "kind": "Lecture",
+      "tutor": "Ahmed"
+    },
+    {
+      "course": "SACE",
+      "day": 2,
+      "day_name": "Tue",
+      "start": "16:45",
+      "end": "17:45",
+      "subject": "Specialist Mathematics",
+      "year": "Year 12",
+      "kind": "Lecture",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 2,
+      "day_name": "Tue",
+      "start": "17:00",
+      "end": "18:00",
+      "subject": "Biology",
+      "year": "Year 11",
+      "kind": "Workshop",
+      "tutor": "Haseef"
+    },
+    {
+      "course": "SACE",
+      "day": 2,
+      "day_name": "Tue",
+      "start": "18:00",
+      "end": "19:00",
+      "subject": "Chemistry",
+      "year": "Year 11",
+      "kind": "Lecture",
+      "tutor": "Ali"
+    },
+    {
+      "course": "SACE",
+      "day": 2,
+      "day_name": "Tue",
+      "start": "18:00",
+      "end": "19:00",
+      "subject": "Mathematical Methods",
+      "year": "Year 12",
+      "kind": "Lecture",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 2,
+      "day_name": "Tue",
+      "start": "19:15",
+      "end": "20:15",
+      "subject": "Chemistry",
+      "year": "Year 12",
+      "kind": "Lecture",
+      "tutor": "Ali"
+    },
+    {
+      "course": "SACE",
+      "day": 2,
+      "day_name": "Tue",
+      "start": "19:15",
+      "end": "20:15",
+      "subject": "General Mathematics",
+      "year": "Year 11",
+      "kind": "Lecture",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 3,
+      "day_name": "Wed",
+      "start": "16:45",
+      "end": "17:45",
+      "subject": "Specialist Mathematics",
+      "year": "Year 11",
+      "kind": "Lecture",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 3,
+      "day_name": "Wed",
+      "start": "17:00",
+      "end": "18:00",
+      "subject": "Chemistry",
+      "year": "Year 12",
+      "kind": "Workshop",
+      "tutor": "Ali"
+    },
+    {
+      "course": "SACE",
+      "day": 3,
+      "day_name": "Wed",
+      "start": "18:00",
+      "end": "19:00",
+      "subject": "Mathematical Methods",
+      "year": "Year 11",
+      "kind": "Workshop",
+      "tutor": "Ali"
+    },
+    {
+      "course": "SACE",
+      "day": 3,
+      "day_name": "Wed",
+      "start": "18:00",
+      "end": "19:00",
+      "subject": "Mathematical Methods",
+      "year": "Year 12",
+      "kind": "Workshop",
+      "tutor": null
+    },
+    {
+      "course": "UCAT",
+      "day": 3,
+      "day_name": "Wed",
+      "start": "19:30",
+      "end": "20:30",
+      "subject": "UCAT Workshop, group 2",
+      "year": null,
+      "kind": null,
+      "tutor": "Haseef"
+    },
+    {
+      "course": "SACE",
+      "day": 4,
+      "day_name": "Thu",
+      "start": "17:00",
+      "end": "18:00",
+      "subject": "Biology",
+      "year": "Year 12",
+      "kind": "Workshop",
+      "tutor": "Haseef"
+    },
+    {
+      "course": "SACE",
+      "day": 4,
+      "day_name": "Thu",
+      "start": "17:00",
+      "end": "18:00",
+      "subject": "Physics",
+      "year": "Year 11",
+      "kind": "Workshop",
+      "tutor": "Ahmed"
+    },
+    {
+      "course": "SACE",
+      "day": 4,
+      "day_name": "Thu",
+      "start": "18:00",
+      "end": "19:00",
+      "subject": "General Mathematics",
+      "year": "Year 11",
+      "kind": "Workshop",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 4,
+      "day_name": "Thu",
+      "start": "18:00",
+      "end": "19:00",
+      "subject": "Physics",
+      "year": "Year 12",
+      "kind": "Lecture",
+      "tutor": "Ahmed"
+    },
+    {
+      "course": "SACE",
+      "day": 4,
+      "day_name": "Thu",
+      "start": "19:15",
+      "end": "20:15",
+      "subject": "English",
+      "year": "Year 11",
+      "kind": "Lecture",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 4,
+      "day_name": "Thu",
+      "start": "19:15",
+      "end": "20:15",
+      "subject": "General Mathematics",
+      "year": "Year 12",
+      "kind": "Workshop",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 6,
+      "day_name": "Sat",
+      "start": "09:15",
+      "end": "10:15",
+      "subject": "English",
+      "year": "Year 11",
+      "kind": "Workshop",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 6,
+      "day_name": "Sat",
+      "start": "09:15",
+      "end": "10:15",
+      "subject": "Physics",
+      "year": "Year 12",
+      "kind": "Workshop",
+      "tutor": "Ahmed"
+    },
+    {
+      "course": "UCAT",
+      "day": 6,
+      "day_name": "Sat",
+      "start": "10:30",
+      "end": "11:30",
+      "subject": "UCAT Lecture",
+      "year": null,
+      "kind": null,
+      "tutor": "Haseef"
+    },
+    {
+      "course": "SACE",
+      "day": 6,
+      "day_name": "Sat",
+      "start": "11:45",
+      "end": "12:45",
+      "subject": "Chemistry",
+      "year": "Year 11",
+      "kind": "Workshop",
+      "tutor": "Ali"
+    },
+    {
+      "course": "SACE",
+      "day": 6,
+      "day_name": "Sat",
+      "start": "12:45",
+      "end": "13:45",
+      "subject": "English",
+      "year": "Year 12",
+      "kind": "Workshop",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 6,
+      "day_name": "Sat",
+      "start": "12:45",
+      "end": "13:45",
+      "subject": "Specialist Mathematics",
+      "year": "Year 11",
+      "kind": "Workshop",
+      "tutor": null
+    },
+    {
+      "course": "SACE",
+      "day": 6,
+      "day_name": "Sat",
+      "start": "14:00",
+      "end": "15:00",
+      "subject": "Specialist Mathematics",
+      "year": "Year 12",
+      "kind": "Workshop",
+      "tutor": null
+    }
+  ]
+}
