@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img"
+     aria-label="Two people facing each other across a speech bubble, for one on one tutoring">
+  <!-- One on one: two people and one conversation. The right figure is gold
+       because the hour belongs to the student, not the tutor. -->
+  <rect width="320" height="240" fill="#F2F4F8"/>
+  <g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#182C4D">
+      <circle cx="62" cy="86" r="24" fill="#fff"/>
+      <path d="M24 176c0-21 17-38 38-38s38 17 38 38"/>
+    </g>
+    <g stroke="#EDA421">
+      <circle cx="258" cy="86" r="24" fill="#FDF3DE"/>
+      <path d="M220 176c0-21 17-38 38-38s38 17 38 38"/>
+    </g>
+    <g stroke="#182C4D">
+      <path d="M130 70h60c9 0 16 7 16 16v44c0 9-7 16-16 16h-34l-24 20v-20h-2c-9 0-16-7-16-16V86c0-9 7-16 16-16z" fill="#fff"/>
+      <path d="M150 96h20M150 118h30"/>
+    </g>
+  </g>
+</svg>
