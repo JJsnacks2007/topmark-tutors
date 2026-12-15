@@ -6,4 +6,8 @@ User-agent: *
 Disallow: /files/
 Disallow: /assets/pdfs/
 
+# The source data the pages are built from. Public information either way,
+# but it is the page people should find, not the JSON behind it.
+Disallow: /data/
+
 Sitemap: https://topmarktutors.com.au/sitemap.xml
