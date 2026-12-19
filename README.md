@@ -35,17 +35,22 @@ only then returns the address of the file. On a public repository that is a
 speed bump rather than a lock, and it is meant to be one. The folder name is
 there so the files are not in Google and the old addresses stop working.
 
+### Guides
+
+`blog.html` and the three `blog-*.html` guides are live again (19 December 2026),
+on the current template, in `sitemap.xml` and linked from the footer. The UCAT
+guide carries that year's dates and fees: update it when UCAT ANZ publishes a new cycle.
+
+### Search and AI visibility
+
+`tools/build_seo.py` writes each page's structured data and `llms.txt` from the
+page's own FAQ and the files in `data/`. Run it after changing an FAQ, a price
+or a tutor. `python3 tools/build_seo.py --check` fails if anything is out of date.
+
 ### Parked pages
 
-`blog.html`, `blog-what-is-ucat.html`, `blog-what-is-atar-and-sace.html`,
-`blog-choose-tutor-adelaide.html` and `crash-course.html` are still here and
-still work if you open them directly, but they are not in use: nothing on the
-site links to them, they are out of `sitemap.xml`, and each carries
-`<meta name="robots" content="noindex,follow">`. They are also still on the old
-stylesheet, so their menus point at pages that no longer exist.
-
-To bring one back: remove its noindex tag, fix its header and footer links,
-add it to `sitemap.xml`, and link it from the new footer.
+`crash-course.html` still works if you open it directly, but nothing links to it
+and it carries a noindex tag. It is still on the old stylesheet.
 
 ### Removed in V25
 
