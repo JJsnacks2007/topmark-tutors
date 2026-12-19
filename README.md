@@ -47,6 +47,12 @@ guide carries that year's dates and fees: update it when UCAT ANZ publishes a ne
 page's own FAQ and the files in `data/`. Run it after changing an FAQ, a price
 or a tutor. `python3 tools/build_seo.py --check` fails if anything is out of date.
 
+### Old addresses that forward
+
+`tools/build_redirects.py` holds the list of old addresses and where each one now
+goes, and writes a small forwarding page for each. Add a line to the list and run
+it. `python3 tools/build_redirects.py --check` fails if a destination is missing.
+
 ### Parked pages
 
 `crash-course.html` still works if you open it directly, but nothing links to it
@@ -57,7 +63,8 @@ and it carries a noindex tag. It is still on the old stylesheet.
 `about.html`, `booking.html`, `downloads.html`, `mentorship.html`,
 `programs.html`, `starter-kit.html`, `subject-mastery.html`, `subjects.html`,
 `workshop.html`, the six `ucat-*.html` landing pages, and `assets/pdfs/`.
-All of it is in the git history if any of it is wanted again.
+All of it is in the git history if any of it is wanted again. `about.html`,
+`programs.html` and `workshop.html` now only forward to a current page.
 
 ### Still to do
 
