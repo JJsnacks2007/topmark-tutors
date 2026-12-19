@@ -121,6 +121,8 @@ def graph(f, s):
                  'priceSpecification': {'@type': 'UnitPriceSpecification', 'minPrice': 80, 'priceCurrency': 'AUD', 'unitText': 'hour'}}}, crumbs(('Private Tutoring', url))] + faq(s)
     if f == 'contact.html':
         return [{'@type': 'ContactPage', 'name': h1, 'url': url, 'about': ORG}, crumbs(('Contact', url))]
+    if f == 'reviews.html':  # no star markup: Google ignores ratings a business marks up about itself
+        return [crumbs(('Reviews', url))]
     if f == 'blog.html':
         return [crumbs(('Guides', url))]
     if f.startswith('blog-'):
@@ -151,6 +153,7 @@ The first week of SACE and UCAT classes is free, with no card needed. SACE class
 {line('ucat.html', 'UCAT Course')}
 {line('private-tutoring.html', 'Private tutoring')}
 {line('timetable.html', '2027 timetable')}
+{line('reviews.html', 'Reviews')}
 
 ## SACE subjects
 {subj}
