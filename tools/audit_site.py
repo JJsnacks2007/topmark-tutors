@@ -18,7 +18,9 @@ broken, watch = [], []
 
 
 def pages():
-    return sorted(f for f in os.listdir(REPO) if f.endswith('.html'))
+    # google*.html only proves ownership to Search Console; it is not a page
+    return sorted(f for f in os.listdir(REPO)
+                  if f.endswith('.html') and not f.startswith('google'))
 
 
 def read(f):

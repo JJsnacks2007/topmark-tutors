@@ -165,7 +165,7 @@ Contact: topmarktutors99@gmail.com, 0450 113 766. ABN 22 496 847 034.
 """
 
 
-for f in sorted(x for x in os.listdir(REPO) if x.endswith('.html')):
+for f in sorted(x for x in os.listdir(REPO) if x.endswith('.html') and not x.startswith('google')):  # google*.html proves ownership to Search Console
     s = read(f)
     g = graph(f, s) if 'noindex' not in s[:s.index('</head>')] else None
     bare = BLOCK.sub('', s)
