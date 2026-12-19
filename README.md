@@ -18,6 +18,7 @@ listed under the older version notes further down is either gone or parked.
 | `portal.html` | What the student and parent portal looks like |
 | `resources.html` | The 26 free resources, behind the download form |
 | `contact.html` | Contact |
+| `reviews.html` | Live Google rating, the link to leave a review, and the student quotes (a copy of the ones on `index.html`, so change both) |
 | `privacy.html` | Privacy policy. Kept from the old site; the consent checkboxes link to it |
 | `404.html` | Not found, and it bounces old `/assets/pdfs/...` links to the resources page |
 | `unsubscribe.html` | Landing page for the unsubscribe link in our emails |
