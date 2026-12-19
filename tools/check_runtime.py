@@ -99,7 +99,8 @@ async def form_flow(b, name):
 
 
 async def main():
-    names = sorted(os.path.basename(p) for p in glob.glob(f'{REPO}/*.html'))
+    names = sorted(os.path.basename(p) for p in glob.glob(f'{REPO}/*.html')
+                   if '<!-- forwarding page' not in open(p, encoding='utf-8').read())
     forms = [n for n in names
              if 'id="enquiryForm"' in open(f'{REPO}/{n}', encoding='utf-8').read()]
     async with async_playwright() as pw:

@@ -19,8 +19,10 @@ broken, watch = [], []
 
 def pages():
     # google*.html only proves ownership to Search Console; it is not a page
+    # forwarding pages have their own check, tools/build_redirects.py --check
     return sorted(f for f in os.listdir(REPO)
-                  if f.endswith('.html') and not f.startswith('google'))
+                  if f.endswith('.html') and not f.startswith('google')
+                  and '<!-- forwarding page' not in read(f))
 
 
 def read(f):
