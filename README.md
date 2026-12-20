@@ -18,6 +18,7 @@ listed under the older version notes further down is either gone or parked.
 | `portal.html` | What the student and parent portal looks like |
 | `resources.html` | The 26 free resources, behind the download form |
 | `contact.html` | Contact |
+| `maths-tutoring-adelaide.html` | Compares the three SACE maths subjects. Class times and prices are typed in, so change them here when the timetable or `data/sace2027.json` changes |
 | `reviews.html` | Live Google rating, the link to leave a review, and the student quotes (a copy of the ones on `index.html`, so change both) |
 | `privacy.html` | Privacy policy. Kept from the old site; the consent checkboxes link to it |
 | `404.html` | Not found, and it bounces old `/assets/pdfs/...` links to the resources page |
