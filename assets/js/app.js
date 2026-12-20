@@ -292,30 +292,26 @@ function tmFirstClass(product, now) {
     if (n < 6) setTimeout(function () { sweep(n + 1); }, 800);
   })(0);
 
-  /* ------------------------------------------ the class of 2025 reveal.
-     The markup ships with every student visible, so the page is complete with
-     no JavaScript. Only once this runs does the tail fold away behind a button
-     that names the count, which keeps a long list from burying the sections
-     under it on a phone. */
+  /* ------------------------------------------ the results reveal.
+     One list per year. The markup ships with every student visible, so the
+     page is complete with no JavaScript. Only once this runs does each tail
+     fold away behind its own button, which keeps two long lists from burying
+     the sections under them on a phone. */
   document.documentElement.classList.add('js');
-  var moreResults = document.getElementById('allResults');
-  var resultsToggle = document.querySelector('.results-toggle');
-  if (moreResults && resultsToggle) {
-    var hiddenCount = moreResults.querySelectorAll('[data-extra]').length;
+  [].forEach.call(document.querySelectorAll('.results-toggle'), function (btn) {
+    var list = document.getElementById(btn.getAttribute('aria-controls'));
+    if (!list) return;
+    var more = btn.innerHTML;
     // the markup ships expanded, so collapsing is the script's first act
-    moreResults.setAttribute('data-collapsed', 'yes');
-    resultsToggle.addEventListener('click', function () {
-      var collapsed = moreResults.getAttribute('data-collapsed') === 'yes';
-      moreResults.setAttribute('data-collapsed', collapsed ? 'no' : 'yes');
-      resultsToggle.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
-      resultsToggle.innerHTML = collapsed
-        ? 'Show fewer'
-        : 'Show all seventeen <span class="count">(' + hiddenCount + ' more)</span>';
-      if (!collapsed) {
-        moreResults.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+    list.setAttribute('data-collapsed', 'yes');
+    btn.addEventListener('click', function () {
+      var collapsed = list.getAttribute('data-collapsed') === 'yes';
+      list.setAttribute('data-collapsed', collapsed ? 'no' : 'yes');
+      btn.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
+      btn.innerHTML = collapsed ? 'Show fewer' : more;
+      if (!collapsed) list.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
-  }
+  });
 
   /* ================================================== the multi-step form */
   /* --------------------------------------------- the first page preview.
