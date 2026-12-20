@@ -21,8 +21,80 @@ window.TOPMARK = {
   gateEndpoint: 'https://script.google.com/macros/s/AKfycbwGetuZQGd6WNiqiOtxy08ke7BmSzQ1y6s2QFAPdVdfKmyiEEFJDCoeOiAleznt45XyYg/exec',
   gateToken: 'tm_k0dN3s1ZT34d8zG-m7hckwC_XBwEXMVu3EEDIdw6PDE',
   cookieName: 'tm_rid',
-  cookieDays: 365
+  cookieDays: 365,
+  /* When somebody who signs up now has their first class. The times match
+     data/timetable.json and data/sace2027.json: change them there as well. */
+  firstClass: {
+    cutoffHour: 17,             /* Friday, Adelaide time */
+    ucatLecture: '10:30',       /* the Saturday lecture */
+    saceFrom: [2027, 0, 18]     /* Monday of Head Start Week; months count from 0 */
+  }
 };
+
+/* How far ahead of UTC a zone is, in minutes, at one instant. */
+function tmOffset(ms, tz) {
+  var f = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz, hour12: false, year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+  var p = {};
+  f.formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+  var asIfUTC = Date.UTC(+p.year, p.month - 1, +p.day,
+    p.hour === '24' ? 0 : +p.hour, +p.minute, +p.second);
+  return Math.round((asIfUTC - ms) / 60000);
+}
+
+/* A wall clock time in a named zone, as a real instant. Guess, then correct;
+   twice, because the first correction can cross a daylight saving boundary
+   and need correcting again. */
+function tmInstant(y, mo, d, hh, mm, tz) {
+  var ms = Date.UTC(y, mo, d, hh, mm);
+  for (var i = 0; i < 2; i++) ms = Date.UTC(y, mo, d, hh, mm) - tmOffset(ms, tz) * 60000;
+  return new Date(ms);
+}
+
+/* The first class for somebody signing up at `now`. Sign-ups for a Saturday
+   close at 5 pm the day before; from then on it is the Saturday after. SACE
+   has lectures all week, so it gives the Monday after that same Friday
+   cut-off, and never one before Head Start Week. Null for private tutoring,
+   which has no set class, and for a browser without named time zones. */
+function tmFirstClass(product, now) {
+  var HOME = 'Australia/Adelaide', C = window.TOPMARK.firstClass;
+  var sace = product === 'SACE Course';
+  if (!sace && product !== 'UCAT Course') return null;
+  try {
+    var here = new Date(now + tmOffset(now, HOME) * 60000);   /* read with getUTC* */
+    var y = here.getUTCFullYear(), m = here.getUTCMonth();
+    var sat = here.getUTCDate() + (6 - here.getUTCDay());
+    if (now >= tmInstant(y, m, sat - 1, C.cutoffHour, 0, HOME).getTime()) sat += 7;
+
+    var d = sat, hm = C.ucatLecture.split(':');
+    if (sace) {
+      d = sat + 2; hm = [12, 0];
+      if (Date.UTC(y, m, d) < Date.UTC.apply(null, C.saceFrom)) {
+        y = C.saceFrom[0]; m = C.saceFrom[1]; d = C.saceFrom[2];
+      }
+    }
+    var name = function (day) {
+      return (sace ? 'the week of ' : '') + new Intl.DateTimeFormat('en-AU', {
+        timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long'
+      }).format(new Date(Date.UTC(y, m, day))).replace(',', '');
+    };
+    var shut = d - (sace ? 3 : 1);
+    return {
+      sace: sace,
+      headStart: sace && Date.UTC(y, m, d) === Date.UTC.apply(null, C.saceFrom),
+      starts: tmInstant(y, m, d, +hm[0], +hm[1], HOME).getTime(),
+      closes: tmInstant(y, m, shut, C.cutoffHour, 0, HOME).getTime(),
+      label: name(d),
+      after: name(d + 7),
+      closesLabel: new Intl.DateTimeFormat('en-AU', {
+        timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long'
+      }).format(new Date(Date.UTC(y, m, shut))).replace(',', '')
+    };
+  } catch (e) { return null; }
+}
+
 (function () {
   'use strict';
 
@@ -733,7 +805,79 @@ function cookieGet(name) {
     steps.forEach(function (s) {
       s.setAttribute('data-open', Number(s.dataset.step) === n ? 'yes' : 'no');
     });
+    placeStart(n);
   }
+
+  /* ------------------------------------------ when their first class is
+     One box, carried along at the top of whichever step is open, so the date
+     and the countdown are in front of people all the way to the button. */
+  var startBox = document.createElement('div');
+  startBox.className = 'startbox';
+  startBox.hidden = true;
+  startBox.innerHTML =
+    '<div><p class="sb-k">Sign up now and you start</p>' +
+    '<p class="sb-date"></p><p class="sb-what"></p></div>' +
+    '<div class="sb-clock" aria-hidden="true">' +
+    ['days', 'hrs', 'min', 'sec'].map(function (u) {
+      return '<span><b></b>' + u + '</span>';
+    }).join('') + '</div><p class="sb-close"></p>';
+  var startDrawn = '';
+
+  function placeStart(n) {
+    var s = n && stepEl(n);
+    var body = s && s.querySelector('.step-body');
+    if (body) body.insertBefore(startBox, body.firstChild);
+  }
+  function firstClass() {
+    var p = product();
+    if (p === 'SACE Course') {
+      /* Year 10 and below are not going into a group class, so no date */
+      var sel = enq.querySelector('select[name=year_level]');
+      var yr = (sel && sel.value)
+        || (enq.querySelector('[name=sace_year]:checked') || {}).value || '';
+      if (/^Year (7|8|9|10)\b/.test(yr)) return null;
+    }
+    return tmFirstClass(p, Date.now());
+  }
+  function clockTime(ms, tz) {
+    return new Intl.DateTimeFormat('en-AU', {
+      timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true
+    }).format(new Date(ms));
+  }
+  function whatLine(f) {
+    if (f.sace) {
+      return (f.headStart ? 'SACE Head Start Week, free and live online.'
+                          : 'Your first SACE lectures, live online.')
+        + ' The day depends on your subjects.';
+    }
+    var home = clockTime(f.starts, 'Australia/Adelaide');
+    var mine = clockTime(f.starts, tmZone() || 'Australia/Adelaide');
+    return 'UCAT lecture with Haseef, live online at ' + home + ' Adelaide time'
+      + (mine !== home ? ' (' + mine + ' where you are)' : '') + '.';
+  }
+  function drawStart() {
+    var f = firstClass();
+    startBox.hidden = !f;
+    if (!f) return;
+    /* the words only change when the date does; the clock changes every second */
+    var key = f.sace + '|' + f.starts;
+    if (key !== startDrawn) {
+      startDrawn = key;
+      startBox.querySelector('.sb-date').textContent =
+        f.label.charAt(0).toUpperCase() + f.label.slice(1);
+      startBox.querySelector('.sb-what').textContent = whatLine(f);
+      startBox.querySelector('.sb-close').textContent =
+        'Sign up before 5 pm on ' + f.closesLabel + ', Adelaide time. After that you start '
+        + f.after + '.';
+    }
+    var left = Math.max(0, Math.ceil((f.closes - Date.now()) / 1000));
+    var bits = [Math.floor(left / 86400), Math.floor(left / 3600) % 24,
+                Math.floor(left / 60) % 60, left % 60];
+    [].forEach.call(startBox.querySelectorAll('.sb-clock b'), function (b, i) {
+      b.textContent = i && bits[i] < 10 ? '0' + bits[i] : bits[i];
+    });
+  }
+  var startTimer = setInterval(drawStart, 1000);
 
   /* Bring a step into view by its top, not its middle.
 
@@ -948,6 +1092,7 @@ function cookieGet(name) {
   }
 
   function refresh() {
+    drawStart();
     /* A step whose question does not apply counts as finished only once
        everything before it is finished. Until a product is chosen every
        branch on the page is hidden, and without this a form with nothing
@@ -1124,6 +1269,9 @@ function cookieGet(name) {
        an ad blocker stops the Pixel. A retry after an error makes a new one,
        because a failed send never reached Meta. */
     var leadId = 'lead-' + newId();
+    /* Fixed as the button is pressed, so a send that straddles 5 pm on a
+       Friday keeps the date the person was looking at. */
+    var first = etype === 'More information' ? null : firstClass();
     try {
       var out = await askScript({
         eventId: leadId,
@@ -1148,6 +1296,7 @@ function cookieGet(name) {
         product: p,
         enquiryType: etype,
         detail: detail,
+        firstClass: first ? first.label : '',
         yearLevel: get('year_level'),
         school: get('school'),
         message: get('message'),
@@ -1174,9 +1323,12 @@ function cookieGet(name) {
         }
       } catch (px) {}
 
+      clearInterval(startTimer);
       enq.innerHTML =
         '<div class="step" data-open="yes" style="text-align:center;padding:52px 26px">' +
         '<h2 class="h-sub">Thanks, that is with us.</h2>' +
+        (first ? '<p class="sb-done">You start ' + (first.sace ? '' : 'on ')
+          + '<b>' + first.label + '</b>.<br>' + whatLine(first) + '</p>' : '') +
         '<p class="lead" style="margin-top:14px">We will write back within one ' +
         'working day with the detail for ' + (p || 'what you asked about') +
         '. Nothing to pay and nothing to cancel.</p></div>';
@@ -1267,28 +1419,6 @@ function cookieGet(name) {
     } catch (e) { return false; }
   })();
 
-  /* How far ahead of UTC a zone is, in minutes, at one instant. */
-  function offsetAt(ms, tz) {
-    var f = new Intl.DateTimeFormat('en-US', {
-      timeZone: tz, hour12: false, year: 'numeric', month: '2-digit',
-      day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit'
-    });
-    var p = {};
-    f.formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
-    var asIfUTC = Date.UTC(+p.year, p.month - 1, +p.day,
-      p.hour === '24' ? 0 : +p.hour, +p.minute, +p.second);
-    return Math.round((asIfUTC - ms) / 60000);
-  }
-
-  /* A wall clock time in a named zone, as a real instant. Guess, then correct;
-     twice, because the first correction can cross a daylight saving boundary
-     and need correcting again. */
-  function tmInstant(y, mo, d, hh, mm, tz) {
-    var ms = Date.UTC(y, mo, d, hh, mm);
-    for (var i = 0; i < 2; i++) ms = Date.UTC(y, mo, d, hh, mm) - offsetAt(ms, tz) * 60000;
-    return new Date(ms);
-  }
-
   /* Today's date in Adelaide, whatever the visitor's own clock says. */
   function homeToday() {
     var f = new Intl.DateTimeFormat('en-CA', {
@@ -1343,8 +1473,8 @@ function cookieGet(name) {
     } catch (e) { /* fall through */ }
     var pair = FALLBACK[tz];
     if (!pair) return '';
-    var july = offsetAt(Date.UTC(date.getUTCFullYear(), 6, 1), tz);
-    return offsetAt(date.getTime(), tz) > july ? pair[1] : pair[0];
+    var july = tmOffset(Date.UTC(date.getUTCFullYear(), 6, 1), tz);
+    return tmOffset(date.getTime(), tz) > july ? pair[1] : pair[0];
   }
 
   function render(root, tz) {
@@ -1371,7 +1501,7 @@ function cookieGet(name) {
       note.textContent = 'Shown in Adelaide time' + (tag ? ' (' + tag + ')' : '') + '.';
       return;
     }
-    var gap = offsetAt(sample.getTime(), tz) - offsetAt(sample.getTime(), HOME);
+    var gap = tmOffset(sample.getTime(), tz) - tmOffset(sample.getTime(), HOME);
     var word;
     if (!gap) {
       word = 'the same as Adelaide right now';
