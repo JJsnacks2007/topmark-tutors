@@ -47,11 +47,11 @@ DATA = json.loads(read('data/sace2027.json'))
 CLASSES = json.loads(read('data/timetable.json'))['classes']
 TUTORS = {
     'Ahmed': {'@type': 'Person', '@id': SITE + '#ahmed-aly', 'name': 'Ahmed Aly', 'jobTitle': 'Co-founder and tutor',
-              'description': 'ATAR 99.20, UCAT 3140, Flinders Medicine. Teaches Biology, Physics, Maths and UCAT.'},
+              'description': 'Studies Medicine at Flinders. Teaches Biology, Physics, Maths and UCAT.'},
     'Ali': {'@type': 'Person', '@id': SITE + '#ali-alebadi', 'name': 'Ali Alebadi', 'jobTitle': 'Co-founder and tutor',
-            'description': 'ATAR 99.40, Flinders Medicine. Teaches Physics, Chemistry and Maths.'},
+            'description': 'Studies Medicine at Flinders. Teaches Physics, Chemistry and Maths.'},
     'Haseef': {'@type': 'Person', '@id': SITE + '#haseef', 'name': 'Haseef', 'jobTitle': 'Tutor',
-               'description': 'ATAR 99.95, UCAT 3210 (sat in 2024). Teaches the UCAT course.'},
+               'description': 'UCAT and Biology specialist, UCAT 3210 (sat in 2024). Teaches the UCAT course and SACE Biology.'},
 }
 
 
@@ -145,7 +145,7 @@ def llms():
 
 > TopMark Tutors is an Adelaide tutoring business for SACE (Year 11 and 12) and the UCAT. Classes are live online and taught by tutors who recently sat the same exams, including Flinders medical students.
 
-The first week of SACE and UCAT classes is free, with no card needed. SACE classes cost from ${DATA['plans'][0]['per_week']['Year 11']} a week per subject, UCAT lectures are $35 a class, and one on one tutoring starts from $80 an hour. All seventeen of TopMark's 2025 students finished above a 90 ATAR; the highest was 99.80.
+The first week of SACE and UCAT classes is free, with no card needed. SACE classes cost from ${DATA['plans'][0]['per_week']['Year 11']} a week per subject, UCAT lectures are $35 a class, and one on one tutoring starts from $80 an hour. All 34 of TopMark's Year 12 students across 2025 and 2026 finished above a 90 ATAR, two years in a row; the highest was 99.95.
 
 ## Tutors
 - Ahmed Aly, co-founder: {TUTORS['Ahmed']['description']}
