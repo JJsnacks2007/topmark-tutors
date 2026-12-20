@@ -4,7 +4,9 @@
 # nobody arrives at a PDF without ever seeing the site.
 User-agent: *
 Disallow: /files/
-Disallow: /assets/pdfs/
+
+# /assets/pdfs/ is deliberately not blocked. Those files are gone, and search
+# engines have to be able to visit the old addresses to find that out.
 
 # The source data the pages are built from. Public information either way,
 # but it is the page people should find, not the JSON behind it.
