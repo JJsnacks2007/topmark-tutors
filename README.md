@@ -39,8 +39,8 @@ there so the files are not in Google and the old addresses stop working.
 
 The four SACE revision checklists are the exception. Ahmed opened them on 21
 December 2026 so they can be found in search: `resources/sace-*-revision-checklist.pdf`,
-linked directly and listed in `sitemap.xml`. The older copies in `files/9kx3m7/`
-stay because past emails link to them. Their last page still has the 2026 crash course on it.
+linked directly and listed in `sitemap.xml`. The same files are also in
+`files/9kx3m7/` under their old names, because past emails link to them. Change both.
 
 ### Guides
 
