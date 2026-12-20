@@ -2067,3 +2067,164 @@ html:not(.js) .tt-filters { display: none; }
 .privacy-note { margin: 26px 0 0; max-width: 76ch; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.82); }
 .privacy-note b { color: #fff; }
 .privacy-note + .cohort { margin-top: 36px; }
+
+/* ==========================================================================
+   V46  a quieter top and a finer finish
+   ========================================================================== */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.score, .stat-n, .record, time { font-variant-numeric: tabular-nums; }
+
+/* frosted header: clear at the top of the page, glass once it has scrolled */
+.site-head { background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7); transition: border-color .2s ease, box-shadow .2s ease; }
+.site-head.is-stuck { border-bottom-color: rgba(24,44,77,.08); box-shadow: 0 6px 24px rgba(24,44,77,.06); }
+.site-head.nav-open { background: #fff; }
+
+/* buttons: light along the top edge, and they give when pressed */
+.btn-accent { background: linear-gradient(180deg, #F4B445, var(--gold) 62%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 2px rgba(24,44,77,.12), 0 8px 20px rgba(209,143,21,.22); }
+.btn-accent:hover { background: linear-gradient(180deg, var(--gold), var(--gold-600) 90%); }
+.btn-navy { background: linear-gradient(180deg, #24406C, var(--navy) 70%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 8px 20px rgba(24,44,77,.16); }
+.btn:active { transform: scale(.975); transition-duration: .06s; }
+/* every disabled button on the site is one that is sending */
+button.btn:disabled { cursor: default; }
+button.btn:disabled::before { content: ""; width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent; animation: btnSpin .7s linear infinite; }
+@keyframes btnSpin { to { transform: rotate(360deg); } }
+
+@supports (corner-shape: squircle) {
+  /* a squircle reads tighter than a circle of the same radius, so it gets more */
+  .btn { corner-shape: squircle; border-radius: 17px; }
+  .record { corner-shape: squircle; border-radius: 36px 36px 36px 0; }
+}
+
+/* the homepage top: one promise, one action, one proof */
+.hero-home { padding-top: clamp(38px, 5vw, 76px); padding-bottom: clamp(20px, 2vw, 30px); }
+.hero-home .hero-grid { grid-template-columns: 1.2fr .8fr; gap: clamp(36px, 5vw, 76px); }
+.hero-home .display { margin-top: 0; font-size: clamp(39px, 5vw, 68px); }
+.hero-home .lead { max-width: 33em; margin-top: 26px; }
+.hero-fine { margin-top: 18px; font-size: 14.5px; color: var(--ink-soft); }
+.hero-fine a { color: var(--navy); font-weight: 650; text-underline-offset: 3px; }
+
+.record { display: block; text-decoration: none; color: #fff; border-radius: 24px 24px 24px 0;
+  padding: clamp(26px, 2.6vw, 38px);
+  background: radial-gradient(120% 90% at 100% 0%, rgba(237,164,33,.26), transparent 56%),
+              linear-gradient(165deg, #223C67, var(--navy) 46%, var(--navy-700));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 26px 60px rgba(24,44,77,.24);
+  transition: transform .25s cubic-bezier(.2,.7,.3,1), box-shadow .25s ease; }
+.record:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 32px 70px rgba(24,44,77,.3); }
+.record:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.record > span { display: block; }
+.record-big { font-size: clamp(50px, 5.4vw, 76px); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--gold); white-space: nowrap; }
+.record-line { margin-top: 14px; font-size: 18px; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.record .record-rows { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 14px;
+  margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.16); }
+.record-rows span { font-size: 13px; line-height: 1.35; color: rgba(255,255,255,.74); }
+.record-rows b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.record-go { margin-top: 22px; font-size: 15px; font-weight: 700; color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+
+.cta-bar { display: none; }
+@media (max-width: 1080px) { .hero-home .hero-grid { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 640px) {
+  .hero-home { padding-top: 26px; }
+  .hero-home .lead { margin-top: 20px; }
+  .cta-bar { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50;
+    padding: 8px; border-radius: 18px; background: rgba(255,255,255,.7);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 10px 34px rgba(24,44,77,.2);
+    transform: translateY(130%); opacity: 0; visibility: hidden; pointer-events: none;
+    transition: transform .3s cubic-bezier(.2,.7,.3,1), opacity .2s ease, visibility 0s .3s; }
+  .cta-bar.is-up { transform: none; opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+  .cta-bar .btn { width: 100%; }
+}
+
+/* the phone menu: every entry starts on the same line */
+@media (max-width: 1080px) {
+  .site-head.nav-open .main-nav > a,
+  .site-head.nav-open .main-nav .nav-trigger,
+  .site-head.nav-open .head-actions .head-link { padding: 12px 10px; font-size: 16.5px; }
+}
+
+/* the course pages open the way the homepage does */
+.hero-course { padding-bottom: clamp(20px, 2vw, 30px); }
+.hero-course .display { margin-top: 0; font-size: clamp(39px, 5vw, 68px); }
+.hs-card { border-radius: 24px 24px 24px 0;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(237,164,33,.26), transparent 56%),
+              linear-gradient(165deg, #223C67, var(--navy) 46%, var(--navy-700));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 26px 60px rgba(24,44,77,.24); }
+.hs-card::after { display: none; }
+.hs-k, .hs-d { text-wrap: balance; }
+
+/* course cards: one drawing style, so the three read as one range */
+.prod-img { aspect-ratio: 16/8; }
+
+/* booking: the form is the page, so the heading stays out of its way */
+.book-top { padding: clamp(26px, 3.4vw, 46px) 0 clamp(20px, 2vw, 28px); }
+.book-top .display { font-size: clamp(34px, 4.4vw, 54px); }
+.book-top .lead { margin-top: 12px; }
+.step-head { position: relative; }
+.step-state { letter-spacing: 0; text-transform: none; font-size: 13.5px; white-space: nowrap; }
+.step[data-open="yes"] .step-state, .step[data-done="yes"][data-open="yes"] .step-state { color: rgba(255,255,255,.8); }
+.step[data-open="yes"] .step-head::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px;
+  width: calc(var(--at, 0) * 100%); background: var(--gold); }
+
+/* phones: the same page in fewer screens. the extra cards fold behind a
+   button, and only once the script that opens them again has run */
+.js .results-toggle.phone-only { display: none; }
+@media (max-width: 640px) {
+  section { padding: 46px 0; }
+  .js .results-toggle.phone-only { display: inline-flex; width: 100%; margin-top: 14px; }
+  .results-toggle { width: 100%; }
+  #results2026[data-collapsed="yes"] .result:nth-child(n+4),
+  #allResults[data-collapsed="yes"] .result:nth-child(n+3),
+  #homeQuotes[data-collapsed="yes"] [data-extra],
+  #homeOffer[data-collapsed="yes"] [data-extra] { display: none; }
+  .results { gap: 10px; grid-auto-rows: auto; }
+  .result { padding: 15px 16px; }
+  .years { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .years > div { padding: 16px 14px; }
+  .years b { font-size: 29px; white-space: nowrap; }
+  .years span { font-size: 13px; }
+  .prod-grid { margin-top: 28px; gap: 14px; }
+  .prod-img { aspect-ratio: 16/6; }
+  .subjs { gap: 10px; margin-top: 26px; }
+  #subjects .subj { padding: 15px 18px; }
+  #subjects .subj h3 { font-size: 17.5px; }
+  #subjects .subj p { margin-top: 4px; }
+  #subjects .subj-go { display: none; }
+  .quotes, .offer { margin-top: 26px; }
+  .quote { padding: 20px; margin-bottom: 12px; }
+  .offer-row { padding: 16px; }
+  .offer-row .price-tag { display: none; }
+  .offer-row { flex-wrap: nowrap; }
+}
+
+/* the ticks start at the same height on every card, whatever the copy above */
+#programs .prod-body p { flex: 0 0 auto; }
+#programs .prod-list { flex: 1; }
+@media (min-width: 1081px) { #programs .prod-body p { min-height: 4.5em; } }
+@media (max-width: 640px) {
+  section { padding: 38px 0; }
+  #programs .prod-body p { display: none; }
+  #programs .prod-body { padding: 18px 18px 20px; }
+  #programs .prod-img { aspect-ratio: 16/6.6; }
+  #subjects .subjs { grid-template-columns: 1fr 1fr; }
+  #subjects .subj { padding: 15px 14px; }
+  #subjects .subj h3 { font-size: 16px; }
+  #subjects .subj p { display: none; }
+  #how .prod-grid { gap: 10px; }
+  #how .prod-body { padding: 16px 18px 18px; }
+}
+
+/* the booking form shows the same course pictures as the cards and the menu */
+.choice:has([name="product"])::before { content: ""; display: block; aspect-ratio: 16/8; border-radius: 10px;
+  margin-bottom: 14px; background: var(--navy) center / cover no-repeat; }
+.choice:has([name="product"][value="SACE Course"])::before { background-image: url("../images/icons/course-sace.svg"); }
+.choice:has([name="product"][value="UCAT Course"])::before { background-image: url("../images/icons/course-ucat.svg"); }
+.choice:has([name="product"][value="Private Tutoring"])::before { background-image: url("../images/icons/course-private.svg"); }
+@media (max-width: 720px) {
+  .choice:has([name="product"]) { padding: 14px 14px 14px 116px; min-height: 82px; display: flex; flex-direction: column; justify-content: center; }
+  .choice:has([name="product"])::before { position: absolute; left: 14px; top: 50%; width: 88px; aspect-ratio: 16/10; margin: 0; transform: translateY(-50%); }
+}
