@@ -292,6 +292,24 @@ function tmFirstClass(product, now) {
     if (n < 6) setTimeout(function () { sweep(n + 1); }, 800);
   })(0);
 
+  /* On a phone, once the top of the page has gone, booking stays one tap
+     away. It leaves again at the footer, which has its own links. */
+  var ctaBar = document.getElementById('ctaBar');
+  var homeHero = document.querySelector('.hero-home');
+  var foot = document.querySelector('footer');
+  if (ctaBar && homeHero && foot && window.IntersectionObserver) {
+    var inView = { hero: true, foot: false };
+    var watch = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { inView[e.target === homeHero ? 'hero' : 'foot'] = e.isIntersecting; });
+      var up = !inView.hero && !inView.foot;
+      ctaBar.classList.toggle('is-up', up);
+      ctaBar.setAttribute('aria-hidden', up ? 'false' : 'true');
+      ctaBar.querySelector('a').tabIndex = up ? 0 : -1;
+    });
+    watch.observe(homeHero);
+    watch.observe(foot);
+  }
+
   /* ------------------------------------------ the results reveal.
      One list per year. The markup ships with every student visible, so the
      page is complete with no JavaScript. Only once this runs does each tail
@@ -784,7 +802,6 @@ function cookieGet(name) {
   if (!enq) return;
 
   var steps = [].slice.call(enq.querySelectorAll('.step'));
-  var railItems = [].slice.call(document.querySelectorAll('.rail li'));
   var statusEl = enq.querySelector('.form-status');
 
   function setStatus(msg, kind) {
@@ -802,6 +819,30 @@ function cookieGet(name) {
       s.setAttribute('data-open', Number(s.dataset.step) === n ? 'yes' : 'no');
     });
     placeStart(n);
+    drawProgress();
+  }
+
+  /* Where you are, said on the step you are on: "Step 2 of 4". How many there
+     are depends on the course, so the total waits until one is chosen, and a
+     question the course does not ask is taken off the page and out of the
+     count rather than left there as a step that skips itself. */
+  function drawProgress() {
+    var chosen = !!product();
+    var shown = steps.filter(function (s) {
+      s.hidden = chosen && !stepApplies(s);
+      return !s.hidden;
+    });
+    shown.forEach(function (s, i) {
+      var num = s.querySelector('.step-head .n');
+      var state = s.querySelector('.step-state');
+      var open = s.getAttribute('data-open') === 'yes';
+      if (num) num.textContent = i + 1;
+      if (state) {
+        state.textContent = open ? 'Step ' + (i + 1) + (chosen ? ' of ' + shown.length : '')
+          : s.getAttribute('data-done') === 'yes' ? 'Done' : '';
+      }
+      s.style.setProperty('--at', (i + 1) / shown.length);
+    });
   }
 
   /* ------------------------------------------ when their first class is
@@ -938,8 +979,6 @@ function cookieGet(name) {
             : hasSubjects ? 'Which subjects?' : 'The detail';
     }
     [].forEach.call(enq.querySelectorAll('.js-step3-label'), function (e) { e.textContent = label; });
-    var rail3 = document.querySelector('.js-rail3');
-    if (rail3) rail3.textContent = p === 'UCAT Course' ? 'Which classes' : 'Which subjects';
     return any;
   }
 
@@ -1097,15 +1136,11 @@ function cookieGet(name) {
        presets no product. */
     var sofar = true;
     steps.forEach(function (s) {
-      var n = Number(s.dataset.step);
       var done = stepApplies(s) ? stepComplete(s) : sofar;
       sofar = sofar && done;
       s.setAttribute('data-done', done ? 'yes' : 'no');
-      var state = s.querySelector('.step-state');
-      if (state) state.textContent = done ? 'Done' : 'Pending';
-      var r = railItems[n - 1];
-      if (r) r.classList.toggle('done', done);
     });
+    drawProgress();
     var yours = fillerCol();
     var need = requiredCols();
     [].forEach.call(enq.querySelectorAll('.who-col'), function (c) {
