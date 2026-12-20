@@ -2026,3 +2026,40 @@ html:not(.js) .tt-filters { display: none; }
   .startbox { grid-template-columns: 1fr; padding: 16px; }
   .sb-clock { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* The two-year record: every student above 90, in 2025 and again in 2026. */
+.stat--lead { background: var(--navy); }
+.stat--lead .stat-n { color: var(--gold); }
+.stat--lead .stat-l { color: rgba(255,255,255,.85); }
+.hero .lead strong { color: var(--navy); font-weight: 750; }
+.years { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 34px; }
+.years > div { border: 1.5px solid var(--gold); border-radius: var(--r-page); padding: 24px 26px;
+  background: rgba(237,164,33,.1); }
+.years h3 { margin: 0; font-size: 16px; font-weight: 700; color: #fff; }
+.years b { display: block; margin-top: 8px; font-size: clamp(34px, 5.6vw, 64px); font-weight: 800;
+  letter-spacing: -.035em; line-height: 1.02; color: var(--gold); }
+.years span { display: block; margin-top: 10px; font-size: 15px; color: rgba(255,255,255,.82); }
+.cohort { margin-top: 52px; }
+.cohort-h { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+.cohort .grades { margin-top: 16px; }
+.cohort + .results { margin-top: 22px; }
+@media (max-width: 560px) { .years { grid-template-columns: 1fr; } }
+
+/* Result cards are only as tall as their own row needs, and the detail line
+   runs the full width under the name and score, so no card carries a blank
+   lower half. */
+.results { grid-auto-rows: auto; }
+.result { display: grid; grid-template-columns: auto 1fr auto; align-items: center; align-content: start;
+  gap: 0 8px; padding: 16px 20px; }
+.result > div:first-child { display: contents; }
+.result .chip { justify-self: start; margin-left: 0; }
+.result .score { grid-column: 3; grid-row: 1; }
+.result small { grid-column: 1 / -1; grid-row: 2; }
+/* the dux takes a full row, which leaves sixteen to fill the grid evenly */
+.result--dux { grid-column: 1 / -1; padding: 20px 24px; border: 2px solid var(--gold); }
+.result--dux b { font-size: 22px; }
+.result--dux small { font-size: 14.5px; }
+.result--dux .score { font-size: 32px; }
+.privacy-note { margin: 26px 0 0; max-width: 76ch; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.82); }
+.privacy-note b { color: #fff; }
+.privacy-note + .cohort { margin-top: 36px; }
