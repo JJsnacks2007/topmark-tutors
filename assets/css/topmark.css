@@ -2179,7 +2179,6 @@ button.btn:disabled::before { content: ""; width: 15px; height: 15px; border-rad
   .results-toggle { width: 100%; }
   #results2026[data-collapsed="yes"] .result:nth-child(n+4),
   #allResults[data-collapsed="yes"] .result:nth-child(n+3),
-  #homeQuotes[data-collapsed="yes"] [data-extra],
   #homeOffer[data-collapsed="yes"] [data-extra] { display: none; }
   .results { gap: 10px; grid-auto-rows: auto; }
   .result { padding: 15px 16px; }
@@ -2214,8 +2213,6 @@ button.btn:disabled::before { content: ""; width: 15px; height: 15px; border-rad
   #subjects .subj { padding: 15px 14px; }
   #subjects .subj h3 { font-size: 16px; }
   #subjects .subj p { display: none; }
-  #how .prod-grid { gap: 10px; }
-  #how .prod-body { padding: 16px 18px 18px; }
 }
 
 /* the booking form shows the same course pictures as the cards and the menu */
@@ -2228,3 +2225,71 @@ button.btn:disabled::before { content: ""; width: 15px; height: 15px; border-rad
   .choice:has([name="product"]) { padding: 14px 14px 14px 116px; min-height: 82px; display: flex; flex-direction: column; justify-content: center; }
   .choice:has([name="product"])::before { position: absolute; left: 14px; top: 50%; width: 88px; aspect-ratio: 16/10; margin: 0; transform: translateY(-50%); }
 }
+
+/* ==========================================================================
+   V47  headline face, Google reviews, fewer boxes
+   ========================================================================== */
+.display, .h-section, .h-sub, .h-card, .record-big, .stat-n, .years b, .hs-d, .cohort-h, .brand span, .rev-lead p, .rev-score b {
+  font-family: "Bricolage Grotesque", Inter, ui-sans-serif, system-ui, sans-serif; font-weight: 700; }
+.display { letter-spacing: -.03em; }
+.h-section { letter-spacing: -.025em; }
+.brand i { font-weight: 700; color: var(--gold); }
+
+.g-stars { display: inline-block; flex: 0 0 auto; width: 90px; height: 18px; background: url("data:image/svg+xml,<svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2020%2020%22><path%20fill=%22%23EDA421%22%20d=%22M10%201l2.700%205.800%206.300.800-4.600%204.400%201.200%206.300L10%2015.200%204.400%2018.300l1.200-6.300L1%207.600l6.300-.800z%22/></svg>") left center / 18px 18px repeat-x; }
+.quote .who .g-stars { margin-left: auto; width: 75px; height: 15px; background-size: 15px 15px; }
+.hero-rating { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 22px; font-size: 15px; color: var(--ink); text-decoration: none; width: fit-content; }
+.hero-rating:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hero-rating + .hero-fine { margin-top: 8px; }
+
+.rev-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; }
+.rev-score { display: flex; align-items: center; gap: 14px; text-decoration: none; font-size: 14.5px; color: var(--ink-soft); }
+.rev-score b { font-size: 50px; line-height: 1; letter-spacing: -.03em; color: var(--navy); }
+.rev-score .g-stars { display: block; margin-bottom: 4px; }
+.rev-score:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.rev-home { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 70px); margin-top: 40px; }
+.rev-home blockquote { margin: 0; }
+.rev-home .who { font-size: 14px; color: var(--ink-soft); }
+.rev-home .who b { color: var(--ink); margin-right: 8px; }
+.rev-lead { display: flex; flex-direction: column; justify-content: space-between; gap: 34px; padding: clamp(26px, 3.4vw, 46px); color: #fff;
+  border-radius: 24px 24px 24px 0; background: radial-gradient(120% 90% at 100% 0%, rgba(237,164,33,.26), transparent 56%), linear-gradient(165deg, #223C67, var(--navy) 46%, var(--navy-700)); }
+.rev-lead p { margin: 0; font-size: clamp(27px, 3.1vw, 42px); line-height: 1.14; letter-spacing: -.02em; text-wrap: balance; }
+.rev-lead .who { color: rgba(255,255,255,.76); }
+.rev-lead .who b { color: #fff; }
+.rev-list blockquote { padding: 20px 0; border-top: 1px solid var(--line); }
+.rev-list blockquote:first-child { border-top: 0; padding-top: 4px; }
+.rev-list p { margin: 0; font-size: 17.5px; line-height: 1.45; color: var(--ink); }
+.rev-list .who { margin-top: 8px; }
+.rev-more { margin-top: 26px; }
+.rev-more a { color: var(--navy); font-weight: 650; text-underline-offset: 3px; }
+
+/* three steps on one line */
+.how-line { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); counter-reset: how; }
+.how-line li { counter-increment: how; position: relative; padding: 34px 40px 0 0; border-top: 2px solid var(--line); }
+.how-line li::before { content: counter(how); position: absolute; left: 0; top: -18px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--gold); color: var(--navy-900); font-weight: 800; font-size: 15px; box-shadow: 0 0 0 8px var(--page); }
+.how-line h3 { color: var(--navy); font-size: 22px; }
+.how-line p { margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: var(--ink-soft); }
+
+/* what is included: a ruled list */
+#homeOffer { column-gap: 56px; row-gap: 0; }
+#homeOffer .offer-row { background: none; border: 0; border-top: 1px solid rgba(24,44,77,.14); border-radius: 0; padding: 22px 0; }
+
+@media (max-width: 1080px) { .rev-home { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .how-line { grid-template-columns: 1fr; margin-top: 30px; }
+  .how-line li { border-top: 0; border-left: 2px solid var(--line); margin-left: 16px; padding: 3px 0 26px 32px; }
+  .how-line li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  .how-line li::before { left: -18px; top: 0; box-shadow: 0 0 0 6px var(--page); }
+}
+@media (max-width: 640px) {
+  .rev-home { margin-top: 26px; }
+  .rev-list blockquote { padding: 16px 0; }
+  .rev-list p { font-size: 16.5px; }
+  #homeOffer .offer-row { padding: 18px 0; }
+}
+.rev-lead { gap: 24px; }
+.rev-lead .g-stars { width: 130px; height: 26px; background-size: 26px 26px; }
+@media (min-width: 1081px) { .rev-lead p { font-size: clamp(42px, 4.1vw, 54px); line-height: 1.08; } }
+.quote .who { flex-wrap: wrap; }
+.quote .who > span { min-width: 0; }
+@media (max-width: 640px) { .quotes[style*="columns"] { columns: 1 !important; } }
