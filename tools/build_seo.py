@@ -55,13 +55,18 @@ TUTORS = {
 }
 
 
+# Articles first published after the original three.
+PUBLISHED = {'blog-sace-exams-2027.html': '2026-12-21'}
+
+
 def organisation():
     return {
-        '@type': 'EducationalOrganization', **ORG, 'name': 'TopMark Tutors', 'url': SITE,
+        '@type': ['EducationalOrganization', 'LocalBusiness'], **ORG, 'name': 'TopMark Tutors', 'url': SITE,
         'logo': SITE + 'assets/images/favicon-512.png', 'image': SITE + 'assets/images/og-topmark.png',
         'description': 'Adelaide tutoring for SACE and UCAT, taught live online by medical students.',
         'telephone': '+61450113766', 'email': 'topmarktutors99@gmail.com', 'taxID': '22 496 847 034',
         'address': {'@type': 'PostalAddress', 'addressLocality': 'Adelaide', 'addressRegion': 'SA', 'addressCountry': 'AU'},
+        'hasMap': 'https://www.google.com/maps?cid=11884785223726092843', 'sameAs': ['https://www.google.com/maps?cid=11884785223726092843'],
         'areaServed': [{'@type': 'City', 'name': 'Adelaide'}, {'@type': 'State', 'name': 'South Australia'}, {'@type': 'Country', 'name': 'Australia'}],
         'knowsAbout': ['SACE', 'ATAR', 'UCAT ANZ'] + [x['timetable_name'] for x in DATA['subjects']],
         'founder': [TUTORS['Ahmed'], TUTORS['Ali']], 'employee': [TUTORS['Haseef']],
@@ -131,7 +136,7 @@ def graph(f, s):
         return [crumbs(('Guides', url))]
     if f.startswith('blog-'):
         return [{'@type': 'Article', 'headline': h1, 'description': desc, 'url': url, 'mainEntityOfPage': url, 'image': meta(s, r'<meta property="og:image" content="(.*?)"'),
-                 'datePublished': '2026-07-28', 'dateModified': meta(s, r'<time datetime="(.*?)"'), 'inLanguage': 'en-AU',
+                 'datePublished': PUBLISHED.get(f, '2026-07-28'), 'dateModified': meta(s, r'<time datetime="(.*?)"'), 'inLanguage': 'en-AU',
                  'author': {'@type': 'Organization', 'name': 'TopMark Tutors', 'url': SITE}, 'publisher': {'@type': 'Organization', 'name': 'TopMark Tutors', 'url': SITE}},
                 crumbs(('Guides', SITE + 'blog.html'), (h1, url))] + faq(s)
     return None
@@ -164,6 +169,7 @@ The first week of SACE and UCAT classes is free, with no card needed. SACE class
 {subj}
 
 ## Guides and free resources
+{line('blog-sace-exams-2027.html', 'SACE exams 2027')}
 {line('blog-what-is-atar-and-sace.html', 'What is the ATAR and SACE?')}
 {line('blog-what-is-ucat.html', 'What is the UCAT?')}
 {line('blog-choose-tutor-adelaide.html', 'How to choose a tutor in Adelaide')}

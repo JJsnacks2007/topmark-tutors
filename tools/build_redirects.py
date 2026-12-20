@@ -16,7 +16,11 @@ SITE = 'https://topmarktutors.com.au'
 MOVED = {
     'about.html': '/#about',
     'enquire.html': '/contact.html',
+    'booking.html': '/free-trial.html',
+    'mentorship.html': '/sace.html',
     'programs.html': '/#programs',
+    'subject-mastery.html': '/sace.html',
+    'subjects.html': '/#subjects',
     'programs/medicine-entry.html': '/ucat.html',
     'programs/year-11-12.html': '/sace.html',
     'resources/free-practice-papers.html': '/resources.html',
