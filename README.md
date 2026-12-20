@@ -30,12 +30,17 @@ parked pages below use them. Do not delete either while those pages exist.
 
 ### The resource files moved
 
-They are at `files/9kx3m7/`, not `assets/pdfs/`, which is gone. Nothing on the
-site links straight to a file: `assets/js/app.js` posts to a Google Apps Script
+They are at `files/9kx3m7/`, not `assets/pdfs/`, which is gone. Apart from
+the 2027 timetable, nothing on the site links straight to a file in there: `assets/js/app.js` posts to a Google Apps Script
 web app, which records the person and the consent in a private Google Sheet and
 only then returns the address of the file. On a public repository that is a
 speed bump rather than a lock, and it is meant to be one. The folder name is
 there so the files are not in Google and the old addresses stop working.
+
+The four SACE revision checklists are the exception. Ahmed opened them on 21
+December 2026 so they can be found in search: `resources/sace-*-revision-checklist.pdf`,
+linked directly and listed in `sitemap.xml`. The older copies in `files/9kx3m7/`
+stay because past emails link to them. Their last page still has the 2026 crash course on it.
 
 ### Guides
 

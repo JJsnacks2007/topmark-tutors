@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://topmarktutors.com.au/resources.html</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -141,5 +141,21 @@
   <url>
     <loc>https://topmarktutors.com.au/reviews.html</loc>
     <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/resources/sace-maths-methods-revision-checklist.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/resources/sace-chemistry-revision-checklist.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/resources/sace-physics-revision-checklist.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://topmarktutors.com.au/resources/sace-biology-revision-checklist.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
