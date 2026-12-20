@@ -119,6 +119,10 @@ def graph(f, s):
         return [{'@type': 'Service', 'name': 'Private one on one tutoring', 'serviceType': 'Tutoring', 'description': desc, 'url': url, 'provider': ORG,
                  'areaServed': {'@type': 'City', 'name': 'Adelaide'}, 'offers': {'@type': 'Offer', 'priceCurrency': 'AUD',
                  'priceSpecification': {'@type': 'UnitPriceSpecification', 'minPrice': 80, 'priceCurrency': 'AUD', 'unitText': 'hour'}}}, crumbs(('Private Tutoring', url))] + faq(s)
+    if f == 'maths-tutoring-adelaide.html':
+        assert f"${DATA['plans'][0]['per_week']['Year 11']} a week" in s, 'maths page price is out of date'
+        return [{'@type': 'Service', 'name': 'Maths tutoring in Adelaide', 'serviceType': 'Maths tutoring', 'description': desc, 'url': url, 'provider': ORG,
+                 'areaServed': {'@type': 'City', 'name': 'Adelaide'}}, crumbs(('Maths Tutoring', url))] + faq(s)
     if f == 'contact.html':
         return [{'@type': 'ContactPage', 'name': h1, 'url': url, 'about': ORG}, crumbs(('Contact', url))]
     if f == 'reviews.html':  # no star markup: Google ignores ratings a business marks up about itself
@@ -152,6 +156,7 @@ The first week of SACE and UCAT classes is free, with no card needed. SACE class
 {line('sace.html', 'SACE Course')}
 {line('ucat.html', 'UCAT Course')}
 {line('private-tutoring.html', 'Private tutoring')}
+{line('maths-tutoring-adelaide.html', 'Maths tutoring')}
 {line('timetable.html', '2027 timetable')}
 {line('reviews.html', 'Reviews')}
 
