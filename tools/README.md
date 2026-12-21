@@ -47,3 +47,10 @@ page, then run `verify_timetable.py` — it should pass again with the new
 times. Do not edit the time in the HTML: the same class appears in the
 timetable page, the SACE page, the subject summary and the subject page, and
 hand-editing reliably updates three of those four.
+
+## build_i18n.py
+
+Packs `data/i18n/phrases.json` into the Chinese, Hindi and Arabic files the language
+button loads. Change English wording on a page and that line shows in English in
+the other languages until it is translated there: the steps are at the top of the
+script.
