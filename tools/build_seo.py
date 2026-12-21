@@ -130,6 +130,9 @@ def graph(f, s):
                  'areaServed': {'@type': 'City', 'name': 'Adelaide'}}, crumbs(('Maths Tutoring', url))] + faq(s)
     if f == 'contact.html':
         return [{'@type': 'ContactPage', 'name': h1, 'url': url, 'about': ORG}, crumbs(('Contact', url))]
+    if f in ('zh.html', 'hi.html', 'ar.html'):  # tools/build_lang_pages.py
+        return [{'@type': 'WebPage', 'name': meta(s, r'<title>(.*?)</title>'), 'description': desc, 'url': url, 'about': ORG,
+                 'inLanguage': re.search(r'<html lang="([^"]+)"', s).group(1)}] + faq(s)
     if f == 'reviews.html':  # no star markup: Google ignores ratings a business marks up about itself
         return [crumbs(('Reviews', url))]
     if f == 'blog.html':

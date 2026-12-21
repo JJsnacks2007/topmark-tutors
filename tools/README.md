@@ -54,3 +54,9 @@ Packs `data/i18n/phrases.json` into the Chinese, Hindi and Arabic files the lang
 button loads. Change English wording on a page and that line shows in English in
 the other languages until it is translated there: the steps are at the top of the
 script.
+
+## build_lang_pages.py
+
+Builds `zh.html`, `hi.html` and `ar.html`, the pages search engines find in those
+languages. Run it after changing the homepage course, how it works or comparison
+sections, or `ucat.html`'s menu or footer, then run `build_seo.py`.
