@@ -2397,3 +2397,36 @@ section.find { padding: clamp(20px, 3vw, 44px) 0 clamp(20px, 3vw, 40px); }
 @media (max-width: 720px) {
   [dir="rtl"] .choice:has([name="product"]) { padding: 14px 116px 14px 14px; }
 }
+
+/* ==========================================================================
+   V49  comparison table, WhatsApp, language pages
+   ========================================================================== */
+.compare { padding-bottom: 0; }
+.cmp { width: 100%; margin-top: 34px; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 16px; line-height: 1.5; }
+.cmp thead td, .cmp tbody th { width: 17%; }
+.cmp th, .cmp td { padding: 17px 20px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cmp thead th { font-size: 17px; font-weight: 700; color: var(--navy); }
+.cmp tbody th { padding-inline-start: 0; font-weight: 650; color: var(--navy); }
+.cmp td p { margin: 0; color: var(--ink-soft); }
+.cmp .is-us { background: var(--band-warm); }
+.cmp .is-us p { color: var(--ink); font-weight: 550; }
+.cmp thead .is-us { border-radius: 16px 16px 0 0; box-shadow: inset 0 3px 0 var(--gold); }
+.cmp tbody tr:last-child .is-us { border-radius: 0 0 16px 0; }
+.cmp tbody tr:last-child > * { border-bottom: 0; }
+.cmp-who { display: none; }
+.cmp-note { margin: 18px 0 0; font-size: 14.5px; color: var(--ink-soft); }
+.cmp-link { display: inline-block; margin-top: 10px; font-weight: 650; color: var(--navy); text-underline-offset: 3px; }
+@media (max-width: 800px) {
+  .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
+  .cmp thead { display: none; }
+  .cmp tbody tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .cmp tbody tr:last-child { border-bottom: 0; }
+  .cmp tbody th { width: auto; padding: 0 0 10px; border: 0; font-size: 18px; }
+  .cmp td, .cmp tbody tr:last-child td { display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 9px 12px; border: 0; border-radius: 10px; }
+  .cmp-who { display: block; font-size: 14px; font-weight: 650; color: var(--navy); }
+}
+.ways:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { .ways:has(> :nth-child(4)) { grid-template-columns: 1fr; } }
+.foot-langs { display: inline-flex; gap: 18px; }
+.foot-langs a { padding: 0; display: inline; }
+.lang-note { margin: 18px 0 0; font-size: 15px; color: var(--ink-soft); }
