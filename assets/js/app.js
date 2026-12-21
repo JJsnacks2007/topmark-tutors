@@ -856,7 +856,7 @@ function cookieGet(name) {
     '<p class="sb-date"></p><p class="sb-what"></p></div>' +
     '<div class="sb-clock" aria-hidden="true">' +
     ['days', 'hrs', 'min', 'sec'].map(function (u) {
-      return '<span><b></b>' + u + '</span>';
+      return '<span><b></b><i>' + u + '</i></span>';
     }).join('') + '</div><p class="sb-close"></p>';
   var startDrawn = '';
 
@@ -1519,8 +1519,9 @@ function cookieGet(name) {
       if (b < a) b = new Date(a.getTime() + 60 * 60000);
       var pa = parts(a, tz), pb = parts(b, tz);
       if (!sample) sample = a;
+      /* by number, not by reading the heading, which may be in another language */
       var owner = root.querySelector('[data-tt-day="' + day + '"] .tt-dayname');
-      var sameDay = owner && owner.textContent.trim().slice(0, 3) === pa.day;
+      var sameDay = owner && DAYNAME[day % 7] === pa.day;
       el.textContent = (sameDay ? '' : pa.day + ' ') + pa.time + ' – ' + pb.time;
     });
 
