@@ -500,6 +500,21 @@ function cookieGet(name) {
       ';expires=' + d.toUTCString() + ';path=/;SameSite=Lax' +
       (location.protocol === 'https:' ? ';Secure' : '');
   }
+  /* Which of our ads somebody came from, kept for 30 days, because they often
+     land on one page and sign up from another, or come back a day later. The
+     ad links carry it: utm_source=meta&utm_campaign=ucat_dec26&utm_content=u3
+     is kept as "meta/ucat_dec26/u3". The last ad clicked wins. The sheet and
+     the CRM match on the final part, which is the ad's short name in Meta. */
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (!q.get('utm_source')) return;
+      cookieSet('tm_ad', ['utm_source', 'utm_campaign', 'utm_content'].map(function (k) {
+        return (q.get(k) || '-').toLowerCase().replace(/[^a-z0-9_.-]+/g, '-').slice(0, 40);
+      }).join('/'), 30);
+    } catch (err) {}
+  })();
+
   /* Meta's click ID. The Pixel normally stores it in _fbc when someone lands
      from an ad; if that cookie is missing but the address still carries
      fbclid, build it the way Meta documents: fb.1.<ms>.<fbclid>. */
@@ -1334,7 +1349,8 @@ function cookieGet(name) {
         marketing: !!(mkBox && mkBox.checked),
         accountHolder: !!(enq.querySelector('[name=accountHolder]') || {}).checked,
         timezone: tmZone(),
-        cookieId: cookieGet(CFG.cookieName)
+        cookieId: cookieGet(CFG.cookieName),
+        adSource: cookieGet('tm_ad')
       });
 
       if (!out || out.ok === false) {
