@@ -11,7 +11,7 @@
    English until it is translated again: see tools/build_i18n.py. */
 (function () {
   'use strict';
-  var V = '1';
+  var V = '2';
   var LANGS = {
     en: { html: 'en-AU', short: '\u4e2d \u0939\u093f \u0639' },
     zh: { html: 'zh-Hans', short: '\u4e2d\u6587', intl: 'zh-CN' },
@@ -162,7 +162,7 @@
   }
   function walk(el) {
     if (SKIP.test(el.tagName)) { if (el.tagName === 'TEXTAREA') attrs(el); return; }
-    if (el.getAttribute('translate') === 'no') return;
+    if (el.getAttribute('translate') === 'no' || el.hasAttribute('data-own')) return;
     attrs(el);
     if (el.tagName === 'OPTION' && !el.hasAttribute('value')) el.setAttribute('value', clean(el.text));
     if (isUnit(el)) {
@@ -184,7 +184,7 @@
         while (el.parentElement && el.parentElement !== document.body && isUnit(el.parentElement)) el = el.parentElement;
         if (tops.indexOf(el) < 0) tops.push(el);
       });
-      quiet(function () { tops.forEach(function (el) { if (!el.closest('[translate=no]')) walk(el); }); });
+      quiet(function () { tops.forEach(function (el) { if (!el.closest('[translate=no],[data-own]')) walk(el); }); });
     });
     watcher.observe(document.body, { childList: true, characterData: true, subtree: true });
   }
@@ -264,6 +264,22 @@
       walk(document.body); look(clean(document.title)); listen();
     }
   };
+
+  /* zh.html, hi.html and ar.html are written in their own language for search
+     engines to find: tools/build_lang_pages.py. Only the header and footer need
+     swapping there, and choosing another language goes to that language's page. */
+  var own = root.getAttribute('data-page-lang');
+  if (own) {
+    try { localStorage.setItem('tm_lang', own); } catch (e) { /* private mode */ }
+    var swap = go;
+    go = function (to, remember) {
+      if (to === own || !LANGS[to]) return swap(to, remember);
+      if (remember) try { localStorage.setItem('tm_lang', to); } catch (e) { /* private mode */ }
+      location.href = to === 'en' ? 'index.html?lang=en' : to + '.html';
+    };
+    swap(own);
+    return;
+  }
 
   var want = (/[?&]lang=(en|zh|hi|ar)\b/.exec(location.search) || [])[1];
   if (want) try { localStorage.setItem('tm_lang', want); } catch (e) { /* private mode */ }
