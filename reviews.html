@@ -32,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/css/topmark.css?v=47">
+<script>document.documentElement.classList.add('js');try{if(/[?&]lang=(zh|hi|ar)/.test(location.search)||(!/[?&]lang=en/.test(location.search)&&/zh|hi|ar/.test(localStorage.getItem('tm_lang'))))document.documentElement.classList.add('i18n-wait')}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/topmark.css?v=48">
 <style>
   .rev-frame { display: block; width: 100%; height: 420px; border: 1.5px solid var(--line); border-radius: var(--r-page); background: var(--band); }
   .rev-steps { counter-reset: s; grid-auto-rows: auto; margin: 36px 0 0; padding: 0; list-style: none; }
@@ -131,6 +131,18 @@
       <a href="resources.html">Free resources</a>
       <a href="contact.html">Contact</a>
     </nav>
+    <div class="lang" translate="no">
+      <button class="lang-btn" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="Language: English, 中文, हिन्दी, العربية">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.600 2.400 3.700 5 3.700 8s-1.100 5.600-3.700 8c-2.600-2.400-3.700-5-3.700-8S7.400 4.400 10 2z"/></svg>
+        <span class="lang-now">中 हि ع</span>
+      </button>
+      <div class="lang-menu" id="langMenu" hidden>
+        <button type="button" data-lang="en" lang="en" aria-current="true">English</button>
+        <button type="button" data-lang="zh" lang="zh-Hans">中文<small>课程以英语授课</small></button>
+        <button type="button" data-lang="hi" lang="hi">हिन्दी<small>कक्षाएँ अंग्रेज़ी में होती हैं</small></button>
+        <button type="button" data-lang="ar" lang="ar" dir="rtl">العربية<small>الحصص باللغة الإنجليزية</small></button>
+      </div>
+    </div>
     <button class="burger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -302,6 +314,7 @@
   </div>
 </footer>
 
-<script src="assets/js/app.js?v=46"></script>
+<script src="assets/js/app.js?v=47"></script>
+<script src="assets/js/lang.js?v=1"></script>
 </body>
 </html>
