@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');try{if(/[?&]lang=(zh|hi|ar)/.test(location.search)||(!/[?&]lang=en/.test(location.search)&&/zh|hi|ar/.test(localStorage.getItem('tm_lang'))))document.documentElement.classList.add('i18n-wait')}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/topmark.css?v=49">
+<link rel="stylesheet" href="assets/css/topmark.css?v=50">
 <!-- structured data: tools/build_seo.py -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["EducationalOrganization","LocalBusiness"],"@id":"https://topmarktutors.com.au/#organization","name":"TopMark Tutors","url":"https://topmarktutors.com.au/","logo":"https://topmarktutors.com.au/assets/images/favicon-512.png","image":"https://topmarktutors.com.au/assets/images/og-topmark.png","description":"Adelaide tutoring for SACE and UCAT, taught live online by medical students.","telephone":"+61450113766","email":"topmarktutors99@gmail.com","taxID":"22 496 847 034","address":{"@type":"PostalAddress","addressLocality":"Adelaide","addressRegion":"SA","addressCountry":"AU"},"hasMap":"https://www.google.com/maps?cid=11884785223726092843","sameAs":["https://www.google.com/maps?cid=11884785223726092843"],"areaServed":[{"@type":"City","name":"Adelaide"},{"@type":"State","name":"South Australia"},{"@type":"Country","name":"Australia"}],"knowsAbout":["SACE","ATAR","UCAT ANZ","Mathematical Methods","Specialist Mathematics","General Mathematics","Chemistry","Physics","Biology","English"],"founder":[{"@type":"Person","@id":"https://topmarktutors.com.au/#ahmed-aly","name":"Ahmed Aly","jobTitle":"Co-founder and tutor","description":"Studies Medicine at Flinders. Teaches Biology, Physics, Maths and UCAT."},{"@type":"Person","@id":"https://topmarktutors.com.au/#ali-alebadi","name":"Ali Alebadi","jobTitle":"Co-founder and tutor","description":"Studies Medicine at Flinders. Teaches Physics, Chemistry and Maths."}],"employee":[{"@type":"Person","@id":"https://topmarktutors.com.au/#haseef","name":"Haseef","jobTitle":"Tutor","description":"UCAT and Biology specialist, UCAT 3210 (sat in 2024). Teaches the UCAT course and SACE Biology."}]},{"@type":"WebSite","@id":"https://topmarktutors.com.au/#website","name":"TopMark Tutors","url":"https://topmarktutors.com.au/","inLanguage":"en-AU","publisher":{"@id":"https://topmarktutors.com.au/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the first week really free?","acceptedAnswer":{"@type":"Answer","text":"On the SACE and UCAT courses, yes: a full week of classes, and we do not take a card to book it. Come along, see how it is taught, and decide after that. Private one on one lessons are paid from the first one, but the consultation before them is free and we tell you the price on it."}},{"@type":"Question","name":"How do the classes run?","acceptedAnswer":{"@type":"Answer","text":"Every class is live online, on Google Meet, so you can join from anywhere. Lectures are recorded; workshops are not, because they are a conversation rather than a lesson."}},{"@type":"Question","name":"How big are the classes?","acceptedAnswer":{"@type":"Answer","text":"UCAT workshops are deliberately small, small enough that you are working rather than watching and that your question gets answered in the session rather than afterwards. Subject tutoring is one on one or a small group."}},{"@type":"Question","name":"My child is behind. Is it too late?","acceptedAnswer":{"@type":"Answer","text":"Usually not, but we will tell you honestly rather than sell you lessons. Book the free class and the tutor will give you a straight read on what is realistic from here and how long it would take."}},{"@type":"Question","name":"Will I get put on the spot in class?","acceptedAnswer":{"@type":"Answer","text":"No. Workshops are small so that you can say you are lost, not so that you can be caught out. Nobody is made to answer in front of the group, and the tutors are two or three years older than you, not thirty."}},{"@type":"Question","name":"How much time does it take each week?","acceptedAnswer":{"@type":"Answer","text":"One class is an hour. If you are doing both UCAT classes that is two hours, plus the practice test you sit in your own time. We would rather you did that honestly than did four hours badly."}},{"@type":"Question","name":"How do I know it is working?","acceptedAnswer":{"@type":"Answer","text":"You get your own login to the portal. Homework set and handed in, practice test scores as they arrive, and which topics are moving. You do not have to take our word for it or ask your child at dinner."}},{"@type":"Question","name":"How experienced are the tutors, really?","acceptedAnswer":{"@type":"Answer","text":"Experienced where it counts. Ahmed and Ali founded TopMark and still teach every week, every tutor sticks to the subjects they specialise in, and all 34 of our Year 12 students across 2025 and 2026 finished above a 90 ATAR. Our current tutors are medical students rather than school teachers, so they sat these same exams recently and know what they ask for."}}]}]}</script>
 <!-- /structured data -->
@@ -192,29 +192,31 @@
     </div>
   </section>
 
-  <!-- ====================================================== class finder.
-       Drawn by assets/js/home.js. Without it the links still go somewhere. -->
+  <!-- ====================================================== week planner.
+       Drawn by assets/js/home.js from the data-week block, which
+       tools/build_week.py fills in. Without it the links still go somewhere. -->
   <section class="find">
     <div class="wrap">
-      <div class="find-box" id="finder">
+      <div class="find-box plan-box" id="finder">
         <div class="find-ask">
-          <p class="eyebrow">Find your class</p>
-          <h2 class="h-section">Two taps, and you know the price</h2>
-          <fieldset><legend>Which year?</legend><div class="find-chips"><label><input type="radio" name="find_year" value="Year 10 or below"><span>Year 10 or below</span></label><label><input type="radio" name="find_year" value="Year 11"><span>Year 11</span></label><label><input type="radio" name="find_year" value="Year 12" checked><span>Year 12</span></label></div></fieldset>
-          <fieldset><legend>What do you want help with?</legend><div class="find-chips"><label><input type="radio" name="find_subject" value="chemistry" data-name="Chemistry" checked><span>Chemistry</span></label><label><input type="radio" name="find_subject" value="physics" data-name="Physics"><span>Physics</span></label><label><input type="radio" name="find_subject" value="biology" data-name="Biology"><span>Biology</span></label><label><input type="radio" name="find_subject" value="maths-methods" data-name="Maths Methods"><span>Maths Methods</span></label><label><input type="radio" name="find_subject" value="english" data-name="English"><span>English</span></label><label><input type="radio" name="find_subject" value="specialist-maths" data-name="Specialist Maths"><span>Specialist Maths</span></label><label><input type="radio" name="find_subject" value="general-maths" data-name="General Maths"><span>General Maths</span></label><label><input type="radio" name="find_subject" value="ucat" data-name="UCAT"><span>UCAT</span></label></div></fieldset>
+          <p class="eyebrow">Plan it out</p>
+          <h2 class="h-section">Build your week, see the price</h2>
+          <fieldset><legend>Which year?</legend><div class="find-chips"><label><input type="radio" name="find_year" value="10"><span>Year 10 or below</span></label><label><input type="radio" name="find_year" value="11"><span>Year 11</span></label><label><input type="radio" name="find_year" value="12" checked><span>Year 12</span></label></div></fieldset>
+          <fieldset><legend>Pick every subject you want help with</legend><div class="find-chips"><label><input type="checkbox" name="find_subject" value="chemistry" data-name="Chemistry" checked><span>Chemistry</span></label><label><input type="checkbox" name="find_subject" value="physics" data-name="Physics"><span>Physics</span></label><label><input type="checkbox" name="find_subject" value="biology" data-name="Biology"><span>Biology</span></label><label><input type="checkbox" name="find_subject" value="maths-methods" data-name="Maths Methods" checked><span>Maths Methods</span></label><label><input type="checkbox" name="find_subject" value="specialist-maths" data-name="Specialist Maths"><span>Specialist Maths</span></label><label><input type="checkbox" name="find_subject" value="general-maths" data-name="General Maths"><span>General Maths</span></label><label><input type="checkbox" name="find_subject" value="english" data-name="English"><span>English</span></label><label><input type="checkbox" name="find_subject" value="ucat" data-name="UCAT"><span>UCAT</span></label></div></fieldset>
+          <fieldset><legend>Which classes?</legend><div class="find-chips"><label><input type="radio" name="find_plan" value="full" checked><span>Lecture and workshop</span></label><label><input type="radio" name="find_plan" value="lecture"><span>Lecture only</span></label></div></fieldset>
         </div>
-        <div class="find-out" aria-live="polite">
-          <p class="find-kind" data-f="kind">SACE Course</p>
-          <h3 data-f="title">Chemistry</h3>
-          <ul>
-            <li data-f="price">$89 a week for the lecture and workshop, or $49 for the lecture on its own</li>
-            <li data-f="start">Live online classes</li>
-            <li data-f="free">Your first week is free, no card needed</li>
-          </ul>
-          <a class="btn btn-accent btn-lg find-book" href="free-trial.html" data-f="go">Book your free week</a>
-          <a class="find-more" href="sace.html">See how it is taught</a>
+        <div class="find-out">
+          <div class="week" aria-label="Your week"></div>
+          <p class="week-clash" hidden>Two of these overlap, marked in gold. Talk to us and we will work out a way around it.</p>
+          <div class="week-sum" aria-live="polite">
+            <p class="week-price"><b data-f="total">$160</b> <span data-f="per">a week</span></p>
+            <ul data-f="lines"><li>Your first week is free, no card needed</li></ul>
+          </div>
+          <a class="btn btn-accent btn-lg find-book" href="free-trial.html" data-f="go">Try this week free</a>
+          <p class="week-note" data-f="note">All times are Adelaide time. Classes are live online.</p>
         </div>
       </div>
+      <script type="application/json" data-week>{"classes":[["biology","11",1,"17:00","18:00","Lecture",0],["english","12",1,"17:00","18:00","Lecture",0],["biology","12",1,"18:00","19:00","Lecture",0],["maths-methods","11",1,"18:00","19:00","Lecture",0],["ucat","",1,"19:00","20:00","Workshop",1],["general-maths","12",1,"19:15","20:15","Lecture",0],["physics","11",1,"19:15","20:15","Lecture",0],["specialist-maths","12",2,"16:45","17:45","Lecture",0],["biology","11",2,"17:00","18:00","Workshop",0],["chemistry","11",2,"18:00","19:00","Lecture",0],["maths-methods","12",2,"18:00","19:00","Lecture",0],["chemistry","12",2,"19:15","20:15","Lecture",0],["general-maths","11",2,"19:15","20:15","Lecture",0],["specialist-maths","11",3,"16:45","17:45","Lecture",0],["chemistry","12",3,"17:00","18:00","Workshop",0],["maths-methods","11",3,"18:00","19:00","Workshop",0],["maths-methods","12",3,"18:00","19:00","Workshop",0],["ucat","",3,"19:30","20:30","Workshop",2],["biology","12",4,"17:00","18:00","Workshop",0],["physics","11",4,"17:00","18:00","Workshop",0],["general-maths","11",4,"18:00","19:00","Workshop",0],["physics","12",4,"18:00","19:00","Lecture",0],["english","11",4,"19:15","20:15","Lecture",0],["general-maths","12",4,"19:15","20:15","Workshop",0],["english","11",6,"09:15","10:15","Workshop",0],["physics","12",6,"09:15","10:15","Workshop",0],["ucat","",6,"10:30","11:30","Lecture",0],["chemistry","11",6,"11:45","12:45","Workshop",0],["english","12",6,"12:45","13:45","Workshop",0],["specialist-maths","11",6,"12:45","13:45","Workshop",0],["specialist-maths","12",6,"14:00","15:00","Workshop",0]],"full":{"11":[79,71,67,62],"12":[89,80,75,70]},"lecture":{"11":45,"12":49},"ucat":{"full":75,"lecture":35}}</script>
     </div>
   </section>
 
@@ -541,6 +543,23 @@
             <a class="btn btn-outline" href="private-tutoring.html">See private tutoring</a>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== try a question.
+       Questions live in assets/js/home.js. They stay in English in every
+       language, because the exams are. -->
+  <section class="quiz band-warm" id="try">
+    <div class="wrap quiz-grid">
+      <div class="quiz-side">
+        <p class="eyebrow">For students</p>
+        <h2 class="h-section">Three questions. How many can you get?</h2>
+        <p class="lead">Exam style, no sign up. You see the reasoning straight after each one.</p>
+        <div class="find-chips" role="group" aria-label="Choose a subject" data-q="tabs"></div>
+      </div>
+      <div class="quiz-card" data-q="card">
+        <p>Turn on JavaScript to try these, or <a href="resources.html">see the free resources</a>.</p>
       </div>
     </div>
   </section>
@@ -924,8 +943,8 @@
   <a class="btn btn-accent" href="free-trial.html" tabindex="-1">Book your free week</a>
 </div>
 
-<script src="assets/js/app.js?v=48"></script>
-<script src="assets/js/home.js?v=1"></script>
-<script src="assets/js/lang.js?v=3"></script>
+<script src="assets/js/app.js?v=49"></script>
+<script src="assets/js/home.js?v=2"></script>
+<script src="assets/js/lang.js?v=4"></script>
 </body>
 </html>
