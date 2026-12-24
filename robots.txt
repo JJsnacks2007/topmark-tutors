@@ -3,6 +3,8 @@
 # nothing: what this buys is that the files stay out of search results, so
 # nobody arrives at a PDF without ever seeing the site.
 User-agent: *
+# The timetable is the one file in that folder the site links to directly.
+Allow: /files/9kx3m7/topmark-2027-timetable.pdf
 Disallow: /files/
 
 # /assets/pdfs/ is deliberately not blocked. Those files are gone, and search
