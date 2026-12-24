@@ -1634,6 +1634,48 @@ function cookieGet(name) {
   });
 })();
 
+/* ===================== V67  arriving from the week planner ==============
+
+   The homepage planner links here with what was picked, for example
+   sace.html?year=12&plan=full&subjects=chemistry.physics#signup. Tick the
+   same things in the form so nobody has to choose twice. Everything stays
+   changeable, and an unknown word in the address is ignored. */
+(function () {
+  var enq = document.getElementById('enquiryForm');
+  var q = new URLSearchParams(location.search), plan = q.get('plan');
+  if (!enq || (plan !== 'full' && plan !== 'lecture')) return;
+  var NAMES = { chemistry: 'Chemistry', physics: 'Physics', biology: 'Biology', english: 'English',
+    'maths-methods': 'Mathematical Methods', 'specialist-maths': 'Specialist Mathematics', 'general-maths': 'General Mathematics' };
+  var tick = function (name, value) {
+    [].some.call(enq.querySelectorAll('[name=' + name + '][value="' + value + '"]'), function (i) {
+      if (i.closest('.branch[hidden]')) return false;
+      if (!i.checked) i.click();
+      return true;
+    });
+  };
+  var picks = (q.get('subjects') || '').split('.'), year = q.get('year');
+  if (year === '11' || year === '12') {
+    tick('product', 'SACE Course');
+    tick('enquiry_type', 'Free first class');
+    tick('sace_year', 'Year ' + year);
+    tick('classes', plan === 'full' ? 'Full plan' : 'Lecture plan');
+    picks.forEach(function (p) { if (NAMES[p]) tick('subject_pick', NAMES[p]); });
+    var msg = enq.querySelector('[name=message]');
+    if (picks.indexOf('ucat') > -1 && msg && !msg.value) msg.value = 'Also interested in the UCAT course.';
+  } else if (!q.has('year')) {
+    tick('product', 'UCAT Course');
+    tick('enquiry_type', 'Free first class');
+    tick('classes', plan === 'full' ? 'Both classes' : 'Lecture class');
+  }
+  /* the form opens and closes parts of itself as it is filled in */
+  if (location.hash === '#signup') addEventListener('load', function () {
+    var to = enq.querySelector('.step[data-open=yes]') || enq;
+    setTimeout(function () {
+      scrollTo({ top: to.getBoundingClientRect().top + scrollY - 100, behavior: 'instant' });
+    }, 60);
+  });
+})();
+
 /* ===================== V66  the running price beside the form ===========
 
    Four things decide what a SACE week costs: the year level, the plan, how

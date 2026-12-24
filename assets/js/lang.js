@@ -11,7 +11,7 @@
    English until it is translated again: see tools/build_i18n.py. */
 (function () {
   'use strict';
-  var V = '3';
+  var V = '4';
   var LANGS = {
     en: { html: 'en-AU', short: '\u4e2d \u0939\u093f \u0639' },
     zh: { html: 'zh-Hans', short: '\u4e2d\u6587', intl: 'zh-CN' },
