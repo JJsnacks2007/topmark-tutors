@@ -20,8 +20,15 @@ broken, watch = [], []
 def pages():
     # google*.html only proves ownership to Search Console; it is not a page
     # forwarding pages have their own check, tools/build_redirects.py --check
-    return sorted(f for f in os.listdir(REPO)
-                  if f.endswith('.html') and not f.startswith('google')
+    #
+    # Walks subfolders too. It used to read the top level only, so the ten
+    # pages under tutors/, programs/ and resources/ were never checked by
+    # anything -- which is exactly where a new page goes.
+    import glob
+    found = [os.path.relpath(p, REPO)
+             for p in glob.glob(os.path.join(REPO, '**', '*.html'), recursive=True)]
+    return sorted(f for f in found
+                  if not os.path.basename(f).startswith('google')
                   and '<!-- forwarding page' not in read(f))
 
 

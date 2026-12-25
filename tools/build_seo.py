@@ -97,6 +97,25 @@ def faq(s):
     return [{'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pairs]}]
 
 
+def course_list(urls):
+    """The carousel Google draws from a page that lists courses.
+
+    Every subject page already carries its own Course block, but Google only
+    draws the course list rich result from a summary page that points at three
+    or more of them with an ItemList. Without this the markup is valid and
+    invisible. The SACE page is that summary page: it is the one that links to
+    all seven subjects.
+
+    Each ListItem carries only a position and a url, which is the documented
+    shape: Google follows the url and reads the Course block on the page it
+    lands on, so the names and prices live in one place instead of two that
+    can disagree.
+    """
+    assert len(urls) >= 3, f'a course list needs three or more courses, got {len(urls)}'
+    return {'@type': 'ItemList', 'itemListElement':
+            [{'@type': 'ListItem', 'position': i + 1, 'url': u} for i, u in enumerate(urls)]}
+
+
 def crumbs(*items):
     items = [('Home', SITE)] + list(items)
     return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(items)]}
@@ -109,7 +128,11 @@ def graph(f, s):
     if f == 'index.html':
         return [organisation(), {'@type': 'WebSite', '@id': SITE + '#website', 'name': 'TopMark Tutors', 'url': SITE, 'inLanguage': 'en-AU', 'publisher': ORG}] + faq(s)
     if f == 'sace.html':
-        return [course(url, 'SACE Course 2027, Year 11 and Year 12', desc, sace_offers(), DATA['dates']['head_start_from'], []), crumbs(('SACE Course', url))] + faq(s)
+        subjects = [SITE + f"sace-{x['slug']}.html" for x in DATA['subjects']]
+        for u in subjects:
+            assert os.path.exists(os.path.join(REPO, u[len(SITE):])), f'course list points at a missing page: {u}'
+        return [course(url, 'SACE Course 2027, Year 11 and Year 12', desc, sace_offers(), DATA['dates']['head_start_from'], []),
+                course_list(subjects), crumbs(('SACE Course', url))] + faq(s)
     for x in DATA['subjects']:
         if f == f"sace-{x['slug']}.html":
             n = x['timetable_name']

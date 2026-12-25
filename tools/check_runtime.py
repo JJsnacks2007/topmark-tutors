@@ -7,16 +7,52 @@ Static checks cannot see any of this. Run it after any change to app.js, the
 stylesheet, or the form.
 """
 import asyncio
+import contextlib
 import glob
+import http.server
 import json
 import os
+import socketserver
 import sys
+import threading
 
 from playwright.async_api import async_playwright
 
-REPO = '/home/claude/repo'
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIDTHS = [320, 360, 390, 414, 768, 1024, 1280, 1440, 1600]
 problems = []
+BASE = None          # set by serve(): the pages are loaded over HTTP, not file://
+
+
+@contextlib.contextmanager
+def serve():
+    """Serve the site over HTTP for the length of the run.
+
+    This used to open the pages as file:// URLs, which quietly broke the
+    Chinese, Hindi and Arabic pages: fetch() cannot read a file:// URL, so
+    their translations never loaded, the pages fell back to English and the
+    Arabic one reported 189px of sideways scrolling that does not exist. Three
+    real-looking failures, none of them real, on pages that are fine. A test
+    that cries wolf gets ignored, so it now serves the site the way the site
+    is actually served.
+    """
+    global BASE
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a, **kw):
+            super().__init__(*a, directory=REPO, **kw)
+
+        def log_message(self, *a):
+            pass          # one line per request would bury the findings
+
+    with socketserver.TCPServer(('127.0.0.1', 0), Quiet) as srv:
+        BASE = f'http://127.0.0.1:{srv.server_address[1]}/'
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            yield BASE
+        finally:
+            srv.shutdown()
 
 
 async def sweep(b, name):
@@ -25,7 +61,7 @@ async def sweep(b, name):
     pg.on('console', lambda m: problems.append(f'{name}: console error {m.text}')
           if m.type == 'error' and 'net::ERR' not in m.text
           and 'Failed to load resource' not in m.text else None)
-    await pg.goto(f'file://{REPO}/{name}', wait_until='load')
+    await pg.goto(BASE + name, wait_until='load')
     await pg.wait_for_timeout(250)
     for w in WIDTHS:
         await pg.set_viewport_size({'width': w, 'height': 900})
@@ -53,7 +89,7 @@ async def form_flow(b, name):
 
     await pg.route('**/script.google.com/**', intercept)
     pg.on('pageerror', lambda e: problems.append(f'{name} form: JS error {e}'))
-    await pg.goto(f'file://{REPO}/{name}', wait_until='load')
+    await pg.goto(BASE + name, wait_until='load')
     await pg.wait_for_timeout(300)
 
     async def pick(n, v):
@@ -99,17 +135,20 @@ async def form_flow(b, name):
 
 
 async def main():
-    names = sorted(os.path.basename(p) for p in glob.glob(f'{REPO}/*.html')
-                   if '<!-- forwarding page' not in open(p, encoding='utf-8').read())
+    names = sorted(os.path.relpath(p, REPO)
+                   for p in glob.glob(f'{REPO}/**/*.html', recursive=True)
+                   if '<!-- forwarding page' not in open(p, encoding='utf-8').read()
+                   and not os.path.basename(p).startswith('google'))
     forms = [n for n in names
              if 'id="enquiryForm"' in open(f'{REPO}/{n}', encoding='utf-8').read()]
-    async with async_playwright() as pw:
-        b = await pw.chromium.launch()
-        for n in names:
-            await sweep(b, n)
-        for n in forms:
-            await form_flow(b, n)
-        await b.close()
+    with serve():
+        async with async_playwright() as pw:
+            b = await pw.chromium.launch()
+            for n in names:
+                await sweep(b, n)
+            for n in forms:
+                await form_flow(b, n)
+            await b.close()
 
     print(f'{len(names)} pages swept at {len(WIDTHS)} widths; '
           f'the form driven to the end on {len(forms)} of them')
