@@ -177,7 +177,7 @@ def build(lang):
 '''
     foot = shell[shell.index('</main>') + 7:]
     foot = '\n' + foot[foot.index('<footer'):foot.index('</footer>') + 9] + '\n\n'
-    scripts = ''.join(re.search(rf'<script src="assets/js/{s}\.js\?v=\d+"></script>\n', shell)[0] for s in ('app', 'lang'))
+    scripts = ''.join(re.search(rf'<script src="assets/js/{s}\.js\?v=\d+"></script>\n', shell)[0] for s in ('app', 'motion', 'lang'))
     return head + main + foot + scripts + '</body>\n</html>\n'
 
 
