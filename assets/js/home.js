@@ -1,4 +1,5 @@
-/* Homepage only: the week planner, the three question challenge, and sections easing in on the way down. */
+/* Homepage only: the week planner and the three question challenge.
+   The movement is in motion.js. */
 (function () {
   'use strict';
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -240,16 +241,4 @@
     tabs.addEventListener('change', function (e) { begun = false; start(e.target.value); });
     start(subject);
   }
-
-  /* Only what is still below the screen is held back, so nothing on show ever
-     blinks, and a browser that asks for less motion gets none. */
-  if (!window.IntersectionObserver || calm) return;
-  var seen = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); seen.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  [].forEach.call(document.querySelectorAll('main > section:not(.hero) > .wrap'), function (el) {
-    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('ease-in'); seen.observe(el); }
-  });
 })();

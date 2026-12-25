@@ -229,6 +229,7 @@
     if (remember) try { localStorage.setItem('tm_lang', to); } catch (e) { /* private mode */ }
     return (to === 'en' ? Promise.resolve(null) : load(to)).then(function (w) {
       if (mine !== asked) return;
+      document.dispatchEvent(new Event('tm:lang'));       /* motion.js puts split words back */
       if (watcher) watcher.disconnect();
       undo();
       lang = to; words = w;
