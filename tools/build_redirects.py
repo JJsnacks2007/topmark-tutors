@@ -30,6 +30,15 @@ MOVED = {
     'tutors/ahmed-aly.html': '/#about',
     'tutors/ali-alebadi.html': '/#about',
     'workshop.html': '/ucat.html',
+    # Deleted 28 November 2026; Google still listed them as missing a month later.
+    'downloads.html': '/resources.html',
+    'starter-kit.html': '/resources.html',
+    'ucat-pack.html': '/resources.html',
+    'ucat-decision-making.html': '/blog-what-is-ucat.html',
+    'ucat-quantitative-reasoning.html': '/blog-what-is-ucat.html',
+    'ucat-situational-judgement.html': '/blog-what-is-ucat.html',
+    'ucat-timing-blueprint.html': '/blog-what-is-ucat.html',
+    'ucat-verbal-reasoning.html': '/blog-what-is-ucat.html',
     # These folders exist only for the pages above. Without an index, the bare
     # folder address could stop working, /resources in particular.
     'programs/index.html': '/#programs',
