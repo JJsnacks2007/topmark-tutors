@@ -187,7 +187,7 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:64px;align-items:start}
   .pitch{padding-top:20px}
   .for{font-size:16px}
-  h1{font-size:72px;line-height:.98;letter-spacing:-.035em;margin:14px 0 24px}
+  h1{font-size:clamp(36px,calc((100vw - 612px)*.135),72px);line-height:.98;letter-spacing:-.035em;margin:14px 0 24px}
   .lede,.nocard{font-size:20px;line-height:1.5;max-width:32em}
   .nocard{margin-top:12px}
   .card{margin-top:0}
@@ -629,17 +629,17 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
   }
   function badStep2() {
     var NAME = 'Add your name so we know who we\'re writing to.';
-    var MAIL = 'Check your email address. It\'s where we send the class times.';
+    var BAD = 'Invalid email address.';
     var check = function (id, ok, msg) { return fault(id, $(id), ok ? '' : msg); };
     var list = isStudent() ? [
       check('sName', val('sName'), NAME),
-      check('sEmail', isEmail(val('sEmail')), MAIL),
-      check('gEmail', !val('gEmail') || isEmail(val('gEmail')), 'Check your parent\'s email address, or leave it blank.')
+      check('sEmail', isEmail(val('sEmail')), val('sEmail') ? BAD : 'Add your email address.'),
+      check('gEmail', !val('gEmail') || isEmail(val('gEmail')), BAD + ' Fix it or leave it blank.')
     ] : [
       check('pName', val('pName'), NAME),
-      check('pEmail', isEmail(val('pEmail')), MAIL),
+      check('pEmail', isEmail(val('pEmail')), val('pEmail') ? BAD : 'Add your email address.'),
       check('cName', val('cName'), 'Add your child\'s name.'),
-      check('cEmail', isEmail(val('cEmail')), 'Check your child\'s email address. Their login is sent there.')
+      check('cEmail', isEmail(val('cEmail')), val('cEmail') ? BAD : 'Add your child\'s email address.')
     ];
     list.push(fault('holder', $('holderBox'), $('holderRow').hidden || $('holderBox').checked ? ''
       : 'Tick this to confirm the number, or untick "Keep me posted".'));
