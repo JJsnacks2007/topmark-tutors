@@ -1,5 +1,5 @@
 {
-  "version": 13,
+  "version": 14,
   "rebuilt_from": "timetable.html as published, after the build scripts were lost with an ephemeral container on 15 December 2026",
   "timezone": "Australia/Adelaide",
   "starts": {
@@ -275,6 +275,17 @@
       "year": "Year 12",
       "kind": "Workshop",
       "tutor": null
+    },
+    {
+      "course": "UCAT",
+      "day": 5,
+      "day_name": "Fri",
+      "start": "17:00",
+      "end": "18:00",
+      "subject": "UCAT Workshop, group 3",
+      "year": null,
+      "kind": null,
+      "tutor": "Haseef"
     },
     {
       "course": "SACE",
