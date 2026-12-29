@@ -106,6 +106,7 @@ h1{font-size:36px;line-height:1.04;color:var(--navy);margin:5px 0 8px}
 .err{font-size:14.5px;line-height:1.45;font-weight:600;color:var(--err);margin-top:7px}
 .tick{position:relative;display:flex;gap:11px;margin-top:22px;min-height:48px;font-size:13px;line-height:1.5;color:var(--soft);cursor:pointer}
 .tick input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--navy);cursor:pointer}
+.holder .tick{margin-top:14px;align-items:center;color:var(--ink);font-size:14px}
 .after{font-size:14.5px;line-height:1.5;margin-top:12px}
 .small{font-size:13px;line-height:1.5;color:var(--soft);margin-top:8px}
 .fail{margin-top:14px;padding:12px 14px;border-radius:9px;background:#FDF0EE;color:var(--err);font-weight:600;font-size:15.5px;line-height:1.45}
@@ -249,6 +250,11 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
                 <input type="email" id="fEmail" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-required="true" aria-describedby="err-fEmail">
                 <p class="err" id="err-fEmail" hidden></p>
               </div>
+              <div class="field">
+                <label for="fPhone" data-parent="Your mobile" data-student="Your mobile (optional)">Your mobile</label>
+                <input type="tel" id="fPhone" name="phone" autocomplete="tel" aria-required="true" aria-describedby="err-fPhone">
+                <p class="err" id="err-fPhone" hidden></p>
+              </div>
               <!-- a parent's only. Disabled as well as hidden for a student, so
                    autofill leaves it alone and nothing typed here is sent. -->
               <fieldset id="childSet">
@@ -263,6 +269,11 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
                   <p class="hint" id="hint-cEmail">Their own login is sent here.</p>
                   <p class="err" id="err-cEmail" hidden></p>
                 </div>
+                <div class="field">
+                  <label for="cPhone">Your child's mobile (optional)</label>
+                  <input type="tel" id="cPhone" name="child_phone" autocomplete="off" aria-describedby="err-cPhone">
+                  <p class="err" id="err-cPhone" hidden></p>
+                </div>
               </fieldset>
 
               <!-- Optional, unticked, and nothing depends on it. -->
@@ -270,6 +281,14 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
                 <input type="checkbox" id="keepPosted" name="marketing" value="yes" autocomplete="off">
                 <span>Optional. Keep me posted about TopMark Tutors. By ticking, I agree that TopMark Tutors may contact me by email, SMS and phone call about tutoring services, programs, promotions and educational offers, until I withdraw consent. This is separate from answering this enquiry, which we will do either way. I can unsubscribe or ask TopMark Tutors to stop at any time. See our <a href="https://topmarktutors.com.au/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
               </label>
+
+              <div class="holder" id="holderRow" hidden>
+                <label class="tick">
+                  <input type="checkbox" id="holderBox" name="account_holder" value="yes" autocomplete="off" aria-describedby="err-holder">
+                  <span>I am the account-holder for the phone number above, or authorised by them.</span>
+                </label>
+                <p class="err" id="err-holder" hidden></p>
+              </div>
 
               <button class="btn js-book" type="submit" id="sendBtn">Book my child's free week</button>
               <p class="fail" id="sendFail" role="alert" hidden>That didn't send. Please try again, or call us on <a href="tel:+61450113766">0450 113 766</a>.</p>
@@ -399,6 +418,9 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
   function isStudent() { return picked('role') === 'Student'; }
   function isEmail(v) { return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v); }
 
+  /* spaces, brackets and a leading + are fine; it is the digits that count */
+  function isPhone(v) { return /^[\d\s()+.-]+$/.test(v) && /^\d{8,15}$/.test(v.replace(/\D/g, '')); }
+
   /* ------------------------------------------------ everything that depends
      on an answer is drawn from the answers, here and nowhere else */
   function draw() {
@@ -408,10 +430,18 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
       el.textContent = el.getAttribute(student ? 'data-student' : 'data-parent');
     });
     $('childSet').hidden = $('childSet').disabled = student;
+    $('fPhone').setAttribute('aria-required', String(!student));
     all('.js-book').forEach(function (b) {
       if (b.id === 'sendBtn' && sending) return;
       b.textContent = student ? 'Book my free week' : 'Book my child\'s free week';
     });
+    drawHolder();
+  }
+  /* asked only when marketing is ticked and there is a number to market to */
+  function drawHolder() {
+    var need = $('keepPosted').checked && !!val('fPhone');
+    $('holderRow').hidden = !need;
+    if (!need) { $('holderBox').checked = false; fault('holder', $('holderBox'), ''); }
   }
   function toCard() {
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -436,7 +466,7 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
     var bad = list.filter(Boolean)[0];
     if (!bad) return false;
     bad.focus({ preventScroll: true });
-    (bad.closest('.field, fieldset') || bad).scrollIntoView({ block: 'nearest' });
+    (bad.closest('.field, fieldset, .holder') || bad).scrollIntoView({ block: 'nearest' });
     return true;
   }
   function badForm() {
@@ -447,8 +477,14 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
         fault('year', form.querySelector('[name=year]'), picked('year') ? '' : 'Choose a year.'),
         fault('fName', $('fName'), val('fName') ? '' : 'Add your name so we know who we\'re writing to.'),
         fault('fEmail', $('fEmail'), isEmail(val('fEmail')) ? '' : 'Check your email address. It\'s where we send the class times.'),
+        fault('fPhone', $('fPhone'), isStudent() && !val('fPhone') || isPhone(val('fPhone')) ? ''
+          : !val('fPhone') ? 'Add your mobile number.'
+          : isStudent() ? 'Check this number, or leave it blank.' : 'Check your mobile number.'),
         fault('cName', $('cName'), isStudent() || val('cName') ? '' : 'Add your child\'s name.'),
-        fault('cEmail', $('cEmail'), isStudent() || isEmail(val('cEmail')) ? '' : val('cEmail') ? 'Invalid email address.' : 'Add your child\'s email address.')
+        fault('cEmail', $('cEmail'), isStudent() || isEmail(val('cEmail')) ? '' : val('cEmail') ? 'Invalid email address.' : 'Add your child\'s email address.'),
+        fault('cPhone', $('cPhone'), isStudent() || !val('cPhone') || isPhone(val('cPhone')) ? '' : 'Check this number, or leave it blank.'),
+        fault('holder', $('holderBox'), $('holderRow').hidden || $('holderBox').checked ? ''
+          : 'Tick this to confirm the number, or untick "Keep me posted".')
       );
     }
     return firstBad(list);
@@ -457,11 +493,14 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
   /* ---------------------------------------------------------- interaction */
   form.addEventListener('change', function (e) {
     var t = e.target;
-    if (t.name === 'role') { fault('role', form.querySelector('[name=role]'), ''); draw(); }
+    if (t.name === 'role') { fault('role', form.querySelector('[name=role]'), ''); fault('fPhone', $('fPhone'), ''); $('holderBox').checked = false; draw(); }
     if (t.name === 'year') fault('year', form.querySelector('[name=year]'), '');
+    if (t.id === 'keepPosted') drawHolder();
+    if (t.id === 'holderBox') fault('holder', t, '');
   });
   form.addEventListener('input', function (e) {
     var t = e.target;
+    if (t.id === 'fPhone') drawHolder();
     if ($('err-' + t.id)) fault(t.id, t, '');
   });
   all('.js-to-form').forEach(function (b) {
@@ -493,7 +532,7 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
       role: student ? 'Student' : 'Parent',
       name: name,
       email: email,
-      phone: '',
+      phone: val('fPhone'),
       studentName: student ? name : val('cName'),
       studentEmail: student ? email : val('cEmail'),
       parentName: student ? '' : name,
@@ -504,9 +543,12 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
       firstClass: first ? first.label : '',
       yearLevel: picked('year'),
       school: '',
-      message: 'Booked from the UCAT free week page',
+      /* the sheet has one phone column, for whoever filled this in, so a
+         child's number travels in the message */
+      message: 'Booked from the UCAT free week page' +
+        (!student && val('cPhone') ? '. Student\'s mobile: ' + val('cPhone') : ''),
       marketing: $('keepPosted').checked,
-      accountHolder: false,
+      accountHolder: !$('holderRow').hidden && $('holderBox').checked,
       timezone: zone(),
       cookieId: cookieGet(T.cookieName || 'tm_rid'),
       adSource: cookieGet('tm_ad')
@@ -588,7 +630,7 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
   /* A reload can put old answers back after this has run. Draw from whatever is
      there, and never bring a consent tick back with them. */
   window.addEventListener('pageshow', function (e) {
-    if (!e.persisted) $('keepPosted').checked = false;
+    if (!e.persisted) { $('keepPosted').checked = false; $('holderBox').checked = false; }
     draw();
   });
   draw();
