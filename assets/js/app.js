@@ -148,6 +148,20 @@ function tmFirstClass(product, now) {
     });
   }
 
+  /* arriving at a section of a page, such as sace.html#pricing. The smooth
+     scroll is dropped when the page moves underneath it while loading, which
+     left the reader at the top, so finish the jump if it never happened.
+     The form's own #signup rule goes first and this then leaves it alone. */
+  if (location.hash.length > 1) {
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var to = document.getElementById(location.hash.slice(1));
+        if (!to || window.scrollY > 8) return;
+        window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - 86, behavior: 'instant' });
+      }, 120);
+    });
+  }
+
   /* ------------------------------------------------- header, menu, shadow */
   var head = document.querySelector('.site-head');
   if (head) {
