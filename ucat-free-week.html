@@ -550,6 +550,10 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
         fbq('track', 'Lead',
             { content_name: 'UCAT Course', content_category: 'Free first class' },
             { eventID: leadId });
+        /* the ad set for this page counts Complete registration, so send that too */
+        fbq('track', 'CompleteRegistration',
+            { content_name: 'UCAT Course', content_category: 'Free first class' },
+            { eventID: leadId });
       }
     } catch (px) {}
     thank(data, first);
