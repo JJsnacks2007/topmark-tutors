@@ -770,6 +770,10 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
         fbq('track', 'Lead',
             { content_name: 'SACE Course', content_category: 'Free first class' },
             { eventID: leadId });
+        /* the ads for this page count Complete registration, so send that too */
+        fbq('track', 'CompleteRegistration',
+            { content_name: 'SACE Course', content_category: 'Free first class' },
+            { eventID: leadId });
       }
     } catch (px) {}
     thank(data, first);
