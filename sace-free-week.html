@@ -706,6 +706,7 @@ body.has-bar{padding-bottom:calc(73px + env(safe-area-inset-bottom,0px))}
       action: 'signup',
       source: 'Enquiry form',
       eventId: leadId,
+      completeRegistration: true,   /* the server sends Meta this event too, like the pixel below */
       eventSourceUrl: location.href,
       fbp: cookieGet('_fbp'),
       fbc: metaFbc(),
